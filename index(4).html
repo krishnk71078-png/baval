@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07050d">
+<title>BAVAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07050d;--s1:#110c20;--s2:#1a1331;--line:#2a2145;--tx:#ece8f8;--mut:#9a90bd;--pu:#7c3aed;--pu2:#a78bfa;--bl:#2f7bff;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Sora,system-ui,sans-serif;background:radial-gradient(900px 500px at 10% -10%,#2a1456 0,transparent 60%),var(--bg);color:var(--tx);min-height:100dvh;font-size:15px}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0;outline:0}
+input:focus,textarea:focus{border-color:var(--bl);box-shadow:0 0 0 3px #2f7bff33}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.logo{font-weight:800;letter-spacing:.12em;background:linear-gradient(90deg,var(--pu2),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:34px}
+.logo.sm{font-size:22px}
+.mut,small{color:var(--mut)}
+.screen{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.card{width:min(420px,100%);background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:6px}
+.btn{background:linear-gradient(90deg,var(--pu),var(--bl));padding:12px 16px;border-radius:12px;font-weight:600;margin:6px 0;width:100%}
+.btn.ghost{background:var(--s2);border:1px solid var(--line)}
+.btn.google{background:#fff;color:#111}
+.btn:disabled{opacity:.5}
+.link{color:var(--pu2);margin-top:8px}
+.or{text-align:center;color:var(--mut);margin:8px 0;display:flex;align-items:center;gap:10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.seg{display:flex;gap:6px;background:var(--s2);padding:4px;border-radius:12px;margin:10px 0}
+.seg button{flex:1;padding:8px;border-radius:9px;color:var(--mut)}
+.seg button.on{background:var(--pu);color:#fff}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--s2)}
+.av.ph{display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--pu),var(--bl));color:#fff}
+.av.big{width:84px;height:84px;font-size:30px}
+.avpick{display:grid;justify-items:center;gap:6px;cursor:pointer}
+/* shell */
+#app{display:grid;grid-template-columns:230px minmax(0,640px);justify-content:center;gap:24px;max-width:1000px;margin:0 auto}
+#nav{position:sticky;top:0;height:100dvh;padding:20px 8px;display:flex;flex-direction:column;gap:4px}
+#nav .logo{margin:0 12px 18px}
+#nav button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;color:var(--mut);position:relative;text-align:left}
+#nav button i{font-style:normal;font-size:20px;width:24px;text-align:center}
+#nav button.on{background:var(--s2);color:#fff}
+#nav button.on i{color:var(--bl)}
+#nav em{position:absolute;left:30px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bl)}
+.col{min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100dvh}
+.top{display:none}
+#view{padding:14px 16px 90px}
+h2{margin:6px 0 12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs button{padding:12px 14px;color:var(--mut);white-space:nowrap;border-bottom:2px solid transparent}
+.tabs button.on{color:#fff;border-color:var(--bl)}
+.composer{width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;color:var(--mut);margin-bottom:12px}
+.post{padding:16px;margin-bottom:14px;background:linear-gradient(180deg,var(--s1),#0d0919);border:1px solid var(--line);border-radius:20px}
+.post header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.who{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.who small{display:block;font-size:12px}
+.txt{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.media{width:100%;max-height:520px;object-fit:cover;border-radius:var(--r);margin-top:6px;background:#000}
+.post footer{display:flex;gap:18px;margin-top:10px}
+.act,.ic{color:var(--mut)}
+.liked .act[data-act=like]{color:#ff4d8d}
+.opt{position:relative;display:block;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:6px 0;overflow:hidden}
+.opt b{position:absolute;inset:0 auto 0 0;background:#7c3aed55;z-index:0}
+.opt span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item .grow{flex:1;min-width:0}.item .grow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unread{background:#2f7bff14}
+.chip{padding:7px 12px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font-size:13px}
+.chip.blue{background:var(--bl);border-color:var(--bl)}
+.prof{text-align:center;display:grid;justify-items:center;gap:6px;padding:10px 0 16px}
+.stats{display:flex;gap:26px;margin:6px 0}
+.stats b{display:block;font-size:18px}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 150px)}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px 0}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;background:var(--s2);overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--pu),#4a5fe0);border-bottom-right-radius:4px}
+.bub.them{border-bottom-left-radius:4px}
+.bub small{display:block;font-size:10px;opacity:.7;text-align:right}
+.send{display:flex;gap:8px}.send .btn{width:auto}
+/* modal */
+#modal{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;z-index:50}
+.sheet{background:var(--s1);border:1px solid var(--line);width:min(560px,100%);max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:10px;font-size:26px;color:var(--mut)}
+.cl{max-height:40dvh;overflow:auto;margin:10px 0}
+.cm{padding:8px 0;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--bl);padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:90vw}
+#toast.on{opacity:1}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:760px){
+ #app{display:block}
+ .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:#07050dee;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+ .top div{display:flex;gap:6px}
+ .col{border:0}
+ #nav [data-route=chats],#nav [data-route=notifications]{display:none}
+ #nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#0d0919f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:20}
+ #nav .logo{display:none}
+ #nav button{flex-direction:column;gap:2px;padding:6px 8px;font-size:10px}
+ #nav em{left:auto;right:6px;top:2px}
+ .chat{height:calc(100dvh - 210px)}
+}
+@media(min-width:761px){#modal{place-items:center}.sheet{border-radius:24px}#nav{}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v2: stories, top icons, pill tabs */
+.top .ic{position:relative;font-size:21px;padding:6px 10px;color:var(--mut)}
+.top .ic i{font-style:normal}.top .ic.on i{color:var(--bl)}
+.top .ic em{position:absolute;right:6px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bl)}
+.top div{display:flex;align-items:center;gap:6px}
+@media(min-width:761px){.top .logo{display:none}.top{justify-content:flex-end;padding:10px 16px;border-bottom:1px solid var(--line)}}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{display:grid;justify-items:center;gap:5px;flex:none;width:68px}
+.story small{font-size:11px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ring{position:relative;padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--pu2),var(--bl))}
+.ring .av{width:56px;height:56px;border:3px solid var(--bg)}
+.ring.add{background:var(--line)}
+.ring.add b{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--bl);display:grid;place-items:center;font-size:15px}
+.tabs{border-bottom:0;gap:8px;padding-bottom:4px}
+.tabs button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;border-bottom-width:1px}
+.tabs button.on{background:linear-gradient(90deg,var(--pu),var(--bl));border-color:transparent}
+.composer{background:linear-gradient(90deg,#7c3aed22,#2f7bff22)}
+.sv{min-height:260px;border-radius:20px;padding:22px;display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;margin:12px 0;color:#fff;cursor:pointer}
+.sv p{font-size:22px;font-weight:600;overflow-wrap:anywhere;line-height:1.4}
+.sv textarea{background:transparent;border:0;color:#fff;font-size:21px;text-align:center;resize:none;height:200px;box-shadow:none}
+.sv textarea::placeholder{color:#fff9}
+#sg button{height:30px}#sg button.on{outline:2px solid #fff}
+
+</style>
+</head>
+<body>
+<section id="setup" class="screen" hidden>
+  <div class="card"><h1 class="logo">BAVAL</h1>
+  <p><b>Firebase is not connected.</b> Open <code>js/firebase-config.js</code> and paste your Firebase web app config (see README.md). Nothing works until this is done.</p></div>
+</section>
+
+<section id="auth" class="screen" hidden>
+  <div class="card">
+    <h1 class="logo">BAVAL</h1>
+    <p class="mut" data-i18n="tagline"></p>
+    <div class="seg" id="auth-tabs">
+      <button data-m="email" class="on" data-i18n="email"></button>
+      <button data-m="phone" data-i18n="phone"></button>
+    </div>
+    <form id="f-email">
+      <input type="email" id="a-email" data-i18n-ph="email" required autocomplete="email">
+      <input type="password" id="a-pass" data-i18n-ph="password" minlength="6" required autocomplete="current-password">
+      <button class="btn" type="submit" data-i18n="signIn"></button>
+      <button class="btn ghost" type="button" id="a-up" data-i18n="signUp"></button>
+    </form>
+    <form id="f-phone" hidden>
+      <input type="tel" id="a-ph" placeholder="+91XXXXXXXXXX" autocomplete="tel">
+      <button class="btn" type="submit" id="a-send" data-i18n="sendOtp"></button>
+      <div id="otp-box" hidden>
+        <input id="a-otp" inputmode="numeric" maxlength="6" data-i18n-ph="otp">
+        <button class="btn" type="button" id="a-verify" data-i18n="verify"></button>
+      </div>
+    </form>
+    <div class="or"><span data-i18n="or"></span></div>
+    <button class="btn google" id="a-google" data-i18n="google"></button>
+    <div id="recaptcha"></div>
+    <button class="link" id="lang0">हिन्दी / English</button>
+  </div>
+</section>
+
+<section id="register" class="screen" hidden>
+  <form class="card" id="f-reg">
+    <h2 data-i18n="createProfile"></h2>
+    <label class="avpick"><span id="r-prev" class="av ph big">+</span>
+      <input type="file" id="r-photo" accept="image/*" hidden><small data-i18n="addPhoto"></small></label>
+    <input id="r-name" maxlength="50" data-i18n-ph="fullName" required>
+    <input id="r-user" maxlength="20" data-i18n-ph="username" required autocapitalize="off" autocomplete="off">
+    <small id="r-hint" class="mut"></small>
+    <textarea id="r-bio" maxlength="160" rows="3" data-i18n-ph="bio"></textarea>
+    <button class="btn" type="submit" data-i18n="finish"></button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <nav id="nav">
+    <h1 class="logo sm">BAVAL</h1>
+    <button data-route="feed"><i>⌂</i><span data-i18n="home"></span></button>
+    <button data-route="search"><i>⌕</i><span data-i18n="search"></span></button>
+    <button data-route="chats"><i>✉</i><span data-i18n="messages"></span></button>
+    <button data-route="communities"><i>◎</i><span data-i18n="communities"></span></button>
+    <button data-route="notifications"><i>♡</i><span data-i18n="notifications"></span><em class="dot" hidden></em></button>
+    <button data-route="profile"><i>☺</i><span data-i18n="profile"></span></button>
+    <button data-route="admin" id="nav-admin" hidden><i>⚙</i><span data-i18n="admin"></span></button>
+  </nav>
+  <div class="col">
+    <header class="top"><h1 class="logo sm">BAVAL</h1>
+      <div><button class="ic" data-route="notifications" aria-label="Alerts"><i>♡</i><em class="dot" hidden></em></button><button class="ic" data-route="chats" aria-label="Messages"><i>✉</i></button><button class="chip" id="lang">हिं</button><button class="chip" id="logout" data-i18n="logout"></button></div></header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="Close">×</button><div id="mc"></div></div></div>
+<div id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, runTransaction, serverTimestamp, collection, query, where, orderBy, limit, startAt, endAt, getDocs, addDoc, updateDoc, deleteDoc, writeBatch, increment, getCountFromServer, Timestamp, limitToLast, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+// ---- firebase-config.js ----
+// Firebase WEB app config (public identifiers, not secrets). Security comes from firestore.rules / storage.rules.
+// NEVER put a service-account key or any admin credential in this project.
+const firebaseConfig = {
+  apiKey: "AIzaSyAB7E6GbdX11Tbm6x7H9gLUxGlA084sHPg",
+  authDomain: "baval-88fe9.firebaseapp.com",
+  projectId: "baval-88fe9",
+  storageBucket: "baval-88fe9.firebasestorage.app",
+  messagingSenderId: "295166153223",
+  appId: "1:295166153223:web:e3906282170b435b4dd0a2"
+};
+
+// ---- firebase.js ----
+
+const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
+const app = configured ? initializeApp(firebaseConfig) : null;
+const auth = app && getAuth(app);
+const db = app && getFirestore(app);
+const storage = app && getStorage(app);
+
+// ---- util.js ----
+const $ = (s, r = document) => r.querySelector(s);
+const state = { user: null, profile: null, isAdmin: false, unsubs: [], go: null };
+const nav = (r, a) => state.go(r, a);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => (typeof u === "string" && u.startsWith("https://") ? esc(u) : "");
+function toast(m) {
+  const t = $("#toast"); t.textContent = m; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800);
+}
+function ago(ts) {
+  if (!ts?.seconds) return "…";
+  const s = Math.max(0, Date.now() / 1000 - ts.seconds);
+  if (s < 60) return "now";
+  if (s < 3600) return Math.floor(s / 60) + "m";
+  if (s < 86400) return Math.floor(s / 3600) + "h";
+  return Math.floor(s / 86400) + "d";
+}
+function avatar(u, cls = "") {
+  const url = safeUrl(u.photoURL);
+  return url ? `<img class="av ${cls}" src="${url}" alt="">` : `<span class="av ph ${cls}">${esc((u.name || "?")[0].toUpperCase())}</span>`;
+}
+function openModal(html) {
+  $("#mc").innerHTML = html; $("#modal").hidden = false;
+  return $("#mc");
+}
+const closeModal = () => { $("#modal").hidden = true; $("#mc").innerHTML = ""; };
+
+// ---- i18n.js ----
+const D = {
+  en: { tagline:"Share. Pulse. Belong.", email:"Email", password:"Password", phone:"Phone", signIn:"Sign in", signUp:"Create account", sendOtp:"Send OTP", otp:"6-digit OTP", verify:"Verify & continue", or:"or", google:"Continue with Google",
+    createProfile:"Create your profile", addPhoto:"Add profile photo", fullName:"Full name", username:"@username (letters, numbers, _ .)", bio:"Bio (max 160 characters)", finish:"Finish",
+    home:"Home", search:"Search", messages:"Messages", communities:"Communities", notifications:"Alerts", profile:"Profile", admin:"Admin", logout:"Log out",
+    foryou:"For You", following:"Following", pulse:"Pulse", discover:"Discover", whatsOnMind:"What's on your mind?", newPost:"New post", post:"Post", text:"Text", photo:"Photo", video:"Video", poll:"Poll", option:"Option", writeSomething:"Write something…",
+    comments:"Comments", addComment:"Add a comment…", send:"Send", noComments:"No comments yet. Start the conversation.", noPosts:"Nothing here yet.", noFollowing:"Follow people to fill this feed.",
+    follow:"Follow", unfollow:"Following", message:"Message", editBio:"Edit bio", followers:"Followers", posts:"Posts",
+    searchPh:"Search @username or community", noResults:"No results.", typeMsg:"Message…", noChats:"No chats yet. Open a profile and tap Message.", back:"Back",
+    createCommunity:"Create community", commName:"Community name", commDesc:"What is it about?", create:"Create", join:"Join", leave:"Leave", members:"members", noComm:"No communities yet. Create the first one.", mustJoin:"Join to post here.",
+    nLike:"liked your post", nComment:"commented on your post", nFollow:"started following you", noNotif:"You're all caught up.",
+    taken:"That username is taken.", free:"Username is available.", badUsername:"Use 3–20 letters, numbers, _ or .", fileBig:"File is too large.", denied:"Admins only.", users:"Users", reports:"Reports", ban:"Ban", unban:"Unban", del:"Delete", dismiss:"Dismiss", reason:"Why are you reporting this?", reported:"Report sent.", voted:"You already voted.", copied:"Link copied.", banned:"This account is suspended.", story:"Story", yourStory:"Your story", shareStory:"Share story", storyPh:"Write your story (visible for 24 hours)…", pickFile:"Choose a file first.", pollMin:"Add at least 2 options." },
+  hi: { tagline:"शेयर करें। पल्स देखें। जुड़ें।", email:"ईमेल", password:"पासवर्ड", phone:"फ़ोन", signIn:"साइन इन", signUp:"खाता बनाएँ", sendOtp:"OTP भेजें", otp:"6 अंकों का OTP", verify:"सत्यापित करें", or:"या", google:"Google से जारी रखें",
+    createProfile:"अपनी प्रोफ़ाइल बनाएँ", addPhoto:"प्रोफ़ाइल फ़ोटो जोड़ें", fullName:"पूरा नाम", username:"@यूज़रनेम (अक्षर, अंक, _ .)", bio:"बायो (160 अक्षर तक)", finish:"पूरा करें",
+    home:"होम", search:"खोजें", messages:"संदेश", communities:"कम्युनिटी", notifications:"सूचना", profile:"प्रोफ़ाइल", admin:"एडमिन", logout:"लॉग आउट",
+    foryou:"आपके लिए", following:"फ़ॉलोइंग", pulse:"पल्स", discover:"डिस्कवर", whatsOnMind:"आप क्या सोच रहे हैं?", newPost:"नई पोस्ट", post:"पोस्ट करें", text:"टेक्स्ट", photo:"फ़ोटो", video:"वीडियो", poll:"पोल", option:"विकल्प", writeSomething:"कुछ लिखें…",
+    comments:"कमेंट", addComment:"कमेंट लिखें…", send:"भेजें", noComments:"अभी कोई कमेंट नहीं। बातचीत शुरू करें।", noPosts:"यहाँ अभी कुछ नहीं है।", noFollowing:"फ़ीड भरने के लिए लोगों को फ़ॉलो करें।",
+    follow:"फ़ॉलो", unfollow:"फ़ॉलो किया", message:"संदेश", editBio:"बायो बदलें", followers:"फ़ॉलोअर्स", posts:"पोस्ट",
+    searchPh:"@यूज़रनेम या कम्युनिटी खोजें", noResults:"कोई परिणाम नहीं।", typeMsg:"संदेश…", noChats:"अभी कोई चैट नहीं। प्रोफ़ाइल खोलकर संदेश दबाएँ।", back:"वापस",
+    createCommunity:"कम्युनिटी बनाएँ", commName:"कम्युनिटी का नाम", commDesc:"यह किस बारे में है?", create:"बनाएँ", join:"जुड़ें", leave:"छोड़ें", members:"सदस्य", noComm:"अभी कोई कम्युनिटी नहीं। पहली बनाएँ।", mustJoin:"यहाँ पोस्ट करने के लिए जुड़ें।",
+    nLike:"ने आपकी पोस्ट पसंद की", nComment:"ने आपकी पोस्ट पर कमेंट किया", nFollow:"ने आपको फ़ॉलो किया", noNotif:"सब देख लिया।",
+    taken:"यह यूज़रनेम पहले से लिया जा चुका है।", free:"यूज़रनेम उपलब्ध है।", badUsername:"3–20 अक्षर, अंक, _ या . का उपयोग करें", fileBig:"फ़ाइल बहुत बड़ी है।", denied:"सिर्फ़ एडमिन के लिए।", users:"यूज़र", reports:"रिपोर्ट", ban:"बैन", unban:"अनबैन", del:"हटाएँ", dismiss:"खारिज करें", reason:"आप इसकी रिपोर्ट क्यों कर रहे हैं?", reported:"रिपोर्ट भेज दी गई।", voted:"आप पहले ही वोट कर चुके हैं।", copied:"लिंक कॉपी हुआ।", banned:"यह खाता निलंबित है।", story:"स्टोरी", yourStory:"आपकी स्टोरी", shareStory:"स्टोरी शेयर करें", storyPh:"अपनी स्टोरी लिखें (24 घंटे दिखेगी)…", pickFile:"पहले फ़ाइल चुनें।", pollMin:"कम से कम 2 विकल्प जोड़ें।" }
+};
+let lang = localStorage.getItem("lang") || (navigator.language?.startsWith("hi") ? "hi" : "en");
+const getLang = () => lang;
+const t = k => D[lang][k] ?? D.en[k] ?? k;
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  const b = document.getElementById("lang"); if (b) b.textContent = lang === "en" ? "हिं" : "EN";
+}
+function toggleLang() { lang = lang === "en" ? "hi" : "en"; localStorage.setItem("lang", lang); applyLang(); }
+
+// ---- auth.js ----
+
+const show = id => ["auth", "register", "app", "setup"].forEach(s => $("#" + s).hidden = s !== id);
+const USER_RE = /^[a-z0-9_.]{3,20}$/;
+const cleanUser = v => v.trim().toLowerCase().replace(/^@/, "");
+const fail = e => toast((e.code || e.message || "Error").replace("auth/", "").replace(/-/g, " "));
+
+function initAuth(onReady) {
+  // Email / password
+  $("#f-email").onsubmit = async e => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, $("#a-email").value, $("#a-pass").value); } catch (x) { fail(x); } };
+  $("#a-up").onclick = async () => {
+    if (!$("#f-email").reportValidity()) return;
+    try { await createUserWithEmailAndPassword(auth, $("#a-email").value, $("#a-pass").value); } catch (x) { fail(x); }
+  };
+  // Google
+  $("#a-google").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (x) { fail(x); } };
+  // Phone OTP (needs Phone provider enabled + authorised domain)
+  let verifier, confirmation;
+  $("#auth-tabs").onclick = e => {
+    const m = e.target.dataset.m; if (!m) return;
+    document.querySelectorAll("#auth-tabs button").forEach(b => b.classList.toggle("on", b === e.target));
+    $("#f-email").hidden = m !== "email"; $("#f-phone").hidden = m !== "phone";
+  };
+  $("#f-phone").onsubmit = async e => {
+    e.preventDefault();
+    try {
+      verifier ||= new RecaptchaVerifier(auth, "recaptcha", { size: "invisible" });
+      confirmation = await signInWithPhoneNumber(auth, $("#a-ph").value.trim(), verifier);
+      $("#otp-box").hidden = false;
+    } catch (x) { fail(x); verifier?.clear(); verifier = null; }
+  };
+  $("#a-verify").onclick = async () => { try { await confirmation.confirm($("#a-otp").value.trim()); } catch (x) { fail(x); } };
+
+  // Registration form
+  let timer;
+  $("#r-user").oninput = () => {
+    clearTimeout(timer); const u = cleanUser($("#r-user").value), h = $("#r-hint");
+    if (!USER_RE.test(u)) { h.textContent = t("badUsername"); return; }
+    timer = setTimeout(async () => { h.textContent = (await getDoc(doc(db, "usernames", u))).exists() ? t("taken") : t("free"); }, 350);
+  };
+  $("#r-photo").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const p = $("#r-prev"); p.outerHTML = `<img id="r-prev" class="av big" src="${URL.createObjectURL(f)}" alt="">`;
+  };
+  $("#f-reg").onsubmit = async e => {
+    e.preventDefault();
+    const uid = auth.currentUser.uid, u = cleanUser($("#r-user").value), name = $("#r-name").value.trim(), bio = $("#r-bio").value.trim();
+    if (!USER_RE.test(u)) return toast(t("badUsername"));
+    const btn = e.submitter; btn.disabled = true;
+    try {
+      if ((await getDoc(doc(db, "usernames", u))).exists()) throw new Error(t("taken"));
+      let photoURL = ""; const f = $("#r-photo").files[0];
+      if (f) {
+        if (f.size > 2e6) throw new Error(t("fileBig"));
+        const r = ref(storage, `avatars/${uid}`); await uploadBytes(r, f); photoURL = await getDownloadURL(r);
+      }
+      // Atomic: username reservation + profile are created together; fails if someone else took the username meanwhile.
+      await runTransaction(db, async tx => {
+        const uref = doc(db, "usernames", u);
+        if ((await tx.get(uref)).exists()) throw new Error(t("taken"));
+        tx.set(uref, { uid });
+        tx.set(doc(db, "users", uid), { name, username: u, bio, photoURL, banned: false, createdAt: serverTimestamp() });
+      });
+      await boot(uid, onReady);
+    } catch (x) { toast(x.message || x.code); } finally { btn.disabled = false; }
+  };
+
+  $("#logout").onclick = () => signOut(auth);
+  onAuthStateChanged(auth, async user => {
+    state.user = user;
+    if (!user) { state.profile = null; state.isAdmin = false; return show("auth"); }
+    await boot(user.uid, onReady);
+  });
+}
+
+async function boot(uid, onReady) {
+  const s = await getDoc(doc(db, "users", uid));
+  if (!s.exists()) return show("register");
+  if (s.data().banned) { toast(t("banned")); return signOut(auth); }
+  state.profile = { id: uid, ...s.data() };
+  state.isAdmin = (await getDoc(doc(db, "admins", uid)).catch(() => null))?.exists() || false; // UI hint only; rules enforce real access
+  show("app"); onReady();
+}
+
+// ---- feed.js ----
+
+const TABS = ["foryou", "following", "pulse", "discover"];
+let tab = "foryou";
+const P = () => collection(db, "posts");
+
+function renderFeed(view) {
+  view.innerHTML = `<div class="stories" id="st"></div><div class="tabs">${TABS.map(k => `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${t(k)}</button>`).join("")}</div>
+    <button class="composer" id="cmp">${t("whatsOnMind")}</button><div id="posts"></div>`;
+  view.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderFeed(view); });
+  $("#cmp").onclick = () => openCompose(() => renderFeed(view));
+  loadStories($("#st"), () => renderFeed(view));
+  fetchPosts(tab).then(d => showPosts($("#posts"), d, tab === "following" ? t("noFollowing") : t("noPosts")));
+}
+
+async function fetchPosts(k) {
+  if (k === "foryou") return (await getDocs(query(P(), orderBy("createdAt", "desc"), limit(30)))).docs;
+  if (k === "pulse") return (await getDocs(query(P(), orderBy("likeCount", "desc"), limit(30)))).docs;
+  if (k === "discover") return (await getDocs(query(P(), where("type", "in", ["photo", "video"]), orderBy("createdAt", "desc"), limit(30)))).docs;
+  const ids = (await getDocs(collection(db, "users", state.user.uid, "following"))).docs.map(d => d.id);
+  if (!ids.length) return [];
+  const chunks = []; for (let i = 0; i < ids.length; i += 10) chunks.push(ids.slice(i, i + 10));
+  const res = await Promise.all(chunks.map(c => getDocs(query(P(), where("uid", "in", c), orderBy("createdAt", "desc"), limit(20)))));
+  return res.flatMap(r => r.docs).sort((a, b) => (b.data().createdAt?.seconds || 0) - (a.data().createdAt?.seconds || 0)).slice(0, 30);
+}
+
+function showPosts(box, docs, emptyMsg) {
+  box.innerHTML = docs.map(card).join("") || `<p class="empty">${emptyMsg || t("noPosts")}</p>`;
+  box.onclick = e => handle(e, box);
+  box.querySelectorAll(".post").forEach(async a => {
+    if ((await getDoc(doc(db, "posts", a.dataset.id, "likes", state.user.uid))).exists()) a.classList.add("liked"), a.querySelector(".h").textContent = "♥";
+  });
+}
+
+function card(d) {
+  const p = d.data(), mine = p.uid === state.user.uid, m = safeUrl(p.mediaURL);
+  const poll = p.type === "poll" ? (() => {
+    const tot = (p.pollCounts || []).reduce((a, b) => a + b, 0) || 1;
+    return (p.pollOptions || []).map((o, i) => `<button class="opt" data-act="vote" data-i="${i}"><b style="width:${Math.round(p.pollCounts[i] / tot * 100)}%"></b><span>${esc(o)}<em>${p.pollCounts[i]}</em></span></button>`).join("");
+  })() : "";
+  return `<article class="post" data-id="${d.id}" data-uid="${esc(p.uid)}">
+    <header><div class="who" data-user="${esc(p.uid)}">${avatar({ name: p.authorName, photoURL: p.authorPhoto })}<div><b>${esc(p.authorName)}</b><small>@${esc(p.authorUsername)} · ${ago(p.createdAt)}</small></div></div>
+    <button class="ic" data-act="${mine || state.isAdmin ? "del" : "rep"}" aria-label="${mine || state.isAdmin ? t("del") : "report"}">${mine || state.isAdmin ? "🗑" : "⚑"}</button></header>
+    ${p.text ? `<p class="txt">${esc(p.text)}</p>` : ""}
+    ${p.type === "photo" && m ? `<img class="media" loading="lazy" src="${m}" alt="">` : ""}
+    ${p.type === "video" && m ? `<video class="media" controls preload="metadata" src="${m}"></video>` : ""}
+    ${poll}
+    <footer><button class="act" data-act="like"><span class="h">♡</span> <span class="lc">${p.likeCount || 0}</span></button>
+      <button class="act" data-act="cmt">💬 <span class="cc">${p.commentCount || 0}</span></button><button class="act" data-act="share">↗</button></footer></article>`;
+}
+
+async function handle(e, box) {
+  const who = e.target.closest("[data-user]"); if (who) return nav("profile", who.dataset.user);
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const art = b.closest(".post"), id = art.dataset.id, act = b.dataset.act;
+  try {
+    if (act === "like") return await toggleLike(art, id);
+    if (act === "cmt") return openComments(art, id);
+    if (act === "share") {
+      const txt = art.querySelector(".txt")?.textContent || "BAVAL";
+      if (navigator.share) return navigator.share({ title: "BAVAL", text: txt, url: location.origin + location.pathname }).catch(() => {});
+      await navigator.clipboard.writeText(location.href); return toast(t("copied"));
+    }
+    if (act === "vote") return await vote(id, +b.dataset.i);
+    if (act === "del") { await deleteDoc(doc(db, "posts", id)); return art.remove(); }
+    if (act === "rep") {
+      const reason = prompt(t("reason")); if (!reason) return;
+      await addDoc(collection(db, "reports"), { postId: id, postUid: art.dataset.uid, reason: reason.slice(0, 300), reporterUid: state.user.uid, createdAt: serverTimestamp() });
+      toast(t("reported"));
+    }
+  } catch (x) { toast(x.message || x.code); }
+}
+
+async function toggleLike(art, id) {
+  const uid = state.user.uid, liked = art.classList.contains("liked"), b = writeBatch(db);
+  if (liked) { b.delete(doc(db, "posts", id, "likes", uid)); b.update(doc(db, "posts", id), { likeCount: increment(-1) }); }
+  else { b.set(doc(db, "posts", id, "likes", uid), { at: serverTimestamp() }); b.update(doc(db, "posts", id), { likeCount: increment(1) }); }
+  await b.commit();
+  const lc = art.querySelector(".lc"); lc.textContent = +lc.textContent + (liked ? -1 : 1);
+  art.classList.toggle("liked", !liked); art.querySelector(".h").textContent = liked ? "♡" : "♥";
+  if (!liked) notify(art.dataset.uid, "like", id);
+}
+
+async function notify(toUid, type, postId = null) {
+  if (toUid === state.user.uid) return;
+  await addDoc(collection(db, "users", toUid, "notifications"), { type, fromUid: state.user.uid, fromName: state.profile.name, postId, read: false, createdAt: serverTimestamp() }).catch(() => {});
+}
+
+async function vote(id, i) {
+  try {
+    await runTransaction(db, async tx => {
+      const pr = doc(db, "posts", id), vr = doc(db, "posts", id, "votes", state.user.uid);
+      const [ps, vs] = await Promise.all([tx.get(pr), tx.get(vr)]);
+      if (vs.exists()) throw new Error(t("voted"));
+      const c = [...ps.data().pollCounts]; c[i]++;
+      tx.set(vr, { i }); tx.update(pr, { pollCounts: c });
+    });
+    const art = document.querySelector(`.post[data-id="${id}"]`), opts = art.querySelectorAll(".opt");
+    const counts = [...opts].map((o, k) => +o.querySelector("em").textContent + (k === i ? 1 : 0)), tot = counts.reduce((a, b) => a + b, 0);
+    opts.forEach((o, k) => { o.querySelector("em").textContent = counts[k]; o.querySelector("b").style.width = Math.round(counts[k] / tot * 100) + "%"; });
+  } catch (x) { toast(x.message); }
+}
+
+function openComments(art, id) {
+  const m = openModal(`<h3>${t("comments")}</h3><div id="cl" class="cl"></div><form id="cf" class="send"><input id="ci" maxlength="500" placeholder="${t("addComment")}"><button class="btn">${t("send")}</button></form>`);
+  const load = async () => {
+    const s = await getDocs(query(collection(db, "posts", id, "comments"), orderBy("createdAt", "asc"), limit(100)));
+    $("#cl", m).innerHTML = s.docs.map(d => { const c = d.data(); return `<div class="cm"><b>@${esc(c.authorUsername)}</b> <small>${ago(c.createdAt)}</small><p class="txt">${esc(c.text)}</p></div>`; }).join("") || `<p class="empty">${t("noComments")}</p>`;
+  };
+  load();
+  $("#cf", m).onsubmit = async e => {
+    e.preventDefault(); const v = $("#ci", m).value.trim(); if (!v) return;
+    try {
+      const b = writeBatch(db);
+      b.set(doc(collection(db, "posts", id, "comments")), { uid: state.user.uid, authorUsername: state.profile.username, text: v, createdAt: serverTimestamp() });
+      b.update(doc(db, "posts", id), { commentCount: increment(1) });
+      await b.commit(); $("#ci", m).value = "";
+      const cc = art.querySelector(".cc"); cc.textContent = +cc.textContent + 1;
+      notify(art.dataset.uid, "comment", id); load();
+    } catch (x) { toast(x.message || x.code); }
+  };
+}
+
+function openCompose(done, communityId = null) {
+  let type = "text";
+  const m = openModal(`<h3>${t("newPost")}</h3><div class="seg" id="tp">${["text", "photo", "video", "poll"].map(k => `<button type="button" data-k="${k}" class="${k === "text" ? "on" : ""}">${t(k)}</button>`).join("")}</div>
+    <textarea id="pt" rows="4" maxlength="2000" placeholder="${t("writeSomething")}"></textarea>
+    <input type="file" id="pf" hidden><div id="pl" hidden>${[1, 2, 3, 4].map(i => `<input class="po" maxlength="60" placeholder="${t("option")} ${i}">`).join("")}</div>
+    <button class="btn" id="ps">${t("post")}</button>`);
+  $("#tp", m).onclick = e => {
+    const k = e.target.dataset.k; if (!k) return; type = k;
+    m.querySelectorAll("#tp button").forEach(b => b.classList.toggle("on", b === e.target));
+    const f = $("#pf", m); $("#pl", m).hidden = k !== "poll";
+    if (k === "photo" || k === "video") { f.accept = k + "/*"; f.hidden = false; } else f.hidden = true;
+  };
+  $("#ps", m).onclick = async ev => {
+    const btn = ev.target, text = $("#pt", m).value.trim(), extra = {}; let mediaURL = "";
+    btn.disabled = true;
+    try {
+      if (type === "photo" || type === "video") {
+        const f = $("#pf", m).files[0]; if (!f) throw new Error(t("pickFile"));
+        if (f.size > 25e6) throw new Error(t("fileBig"));
+        const r = ref(storage, `posts/${state.user.uid}/${Date.now()}_${f.name.replace(/[^\w.]/g, "_")}`);
+        await uploadBytes(r, f); mediaURL = await getDownloadURL(r);
+      }
+      if (type === "poll") {
+        const o = [...m.querySelectorAll(".po")].map(i => i.value.trim()).filter(Boolean);
+        if (o.length < 2) throw new Error(t("pollMin"));
+        extra.pollOptions = o; extra.pollCounts = o.map(() => 0);
+      }
+      if (!text && !mediaURL && type !== "poll") throw new Error(t("writeSomething"));
+      const pr = state.profile;
+      await addDoc(P(), { uid: state.user.uid, authorName: pr.name, authorUsername: pr.username, authorPhoto: pr.photoURL || "", type, text, mediaURL, communityId, likeCount: 0, commentCount: 0, createdAt: serverTimestamp(), ...extra });
+      closeModal(); done?.();
+    } catch (x) { toast(x.message || x.code); btn.disabled = false; }
+  };
+}
+
+async function renderProfile(view, uid = state.user.uid) {
+  const s = await getDoc(doc(db, "users", uid));
+  if (!s.exists()) { view.innerHTML = `<p class="empty">${t("noResults")}</p>`; return; }
+  const u = s.data(), me = uid === state.user.uid;
+  const [fo, fi, isF] = await Promise.all([
+    getCountFromServer(collection(db, "users", uid, "followers")), getCountFromServer(collection(db, "users", uid, "following")),
+    me ? false : getDoc(doc(db, "users", state.user.uid, "following", uid)).then(x => x.exists())]);
+  let following = isF, n = fo.data().count;
+  view.innerHTML = `<div class="prof">${avatar(u, "big")}<h2>${esc(u.name)}</h2><small>@${esc(u.username)}</small><p>${esc(u.bio)}</p>
+    <div class="stats"><div><b id="fc">${n}</b>${t("followers")}</div><div><b>${fi.data().count}</b>${t("following")}</div></div>
+    <div class="row">${me ? `<button class="chip" id="eb">${t("editBio")}</button>` : `<button class="chip blue" id="fb"></button><button class="chip" id="mb">${t("message")}</button>`}</div></div><div id="posts"></div>`;
+  if (me) $("#eb").onclick = async () => { const b = prompt(t("bio"), u.bio); if (b === null) return; await updateDoc(doc(db, "users", uid), { bio: b.slice(0, 160) }); state.profile.bio = b; renderProfile(view, uid); };
+  else {
+    const fb = $("#fb"), paint = () => { fb.textContent = following ? t("unfollow") : t("follow"); fb.classList.toggle("blue", !following); };
+    paint(); $("#mb").onclick = () => nav("chats", uid);
+    fb.onclick = async () => {
+      const b = writeBatch(db), a = doc(db, "users", state.user.uid, "following", uid), c = doc(db, "users", uid, "followers", state.user.uid);
+      if (following) { b.delete(a); b.delete(c); } else { b.set(a, { at: serverTimestamp() }); b.set(c, { at: serverTimestamp() }); }
+      await b.commit(); following = !following; n += following ? 1 : -1; $("#fc").textContent = n; paint(); if (following) notify(uid, "follow");
+    };
+  }
+  showPosts($("#posts"), (await getDocs(query(P(), where("uid", "==", uid), orderBy("createdAt", "desc"), limit(30)))).docs);
+}
+
+function renderSearch(view) {
+  view.innerHTML = `<input id="q" placeholder="${t("searchPh")}" autocomplete="off"><div id="res"></div>`;
+  let timer;
+  $("#q").oninput = e => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = e.target.value.trim().toLowerCase().replace(/^@/, ""); if (!q) { $("#res").innerHTML = ""; return; }
+      const rng = c => [orderBy(c), startAt(q), endAt(q + "\uf8ff"), limit(15)];
+      const [us, cs] = await Promise.all([getDocs(query(collection(db, "users"), ...rng("username"))), getDocs(query(collection(db, "communities"), ...rng("nameLower")))]);
+      $("#res").innerHTML = us.docs.map(d => { const u = d.data(); return `<div class="item" data-user="${d.id}">${avatar(u)}<div class="grow"><b>${esc(u.name)}</b><small>@${esc(u.username)}</small></div></div>`; }).join("")
+        + cs.docs.map(d => `<div class="item" data-comm="${d.id}"><span class="av ph">◎</span><div class="grow"><b>${esc(d.data().name)}</b><small>${esc(d.data().desc)}</small></div></div>`).join("")
+        || `<p class="empty">${t("noResults")}</p>`;
+    }, 300);
+  };
+  $("#res").onclick = e => { const u = e.target.closest("[data-user]"), c = e.target.closest("[data-comm]"); if (u) nav("profile", u.dataset.user); if (c) nav("communities", c.dataset.comm); };
+}
+
+const BG = ["linear-gradient(135deg,#7c3aed,#2f7bff)", "linear-gradient(135deg,#c026d3,#7c3aed)", "linear-gradient(135deg,#0ea5e9,#2f7bff)", "linear-gradient(135deg,#1a1331,#7c3aed)", "linear-gradient(135deg,#6d28d9,#0b1330)"];
+
+// Stories: text stories stored in Firestore, shown for 24 hours (older ones are simply not queried).
+async function loadStories(box, refresh) {
+  let docs = [];
+  try {
+    docs = (await getDocs(query(collection(db, "stories"), where("createdAt", ">", Timestamp.fromMillis(Date.now() - 864e5)), orderBy("createdAt", "desc"), limit(60)))).docs;
+  } catch (e) { /* e.g. rules not updated yet: show only the add button */ }
+  const by = new Map();
+  docs.forEach(d => { const x = { id: d.id, ...d.data() }; if (!by.has(x.uid)) by.set(x.uid, []); by.get(x.uid).unshift(x); });
+  box.innerHTML = `<button class="story" data-add><span class="ring add">${avatar(state.profile)}<b>+</b></span><small>${t("yourStory")}</small></button>`
+    + [...by.entries()].map(([u, l]) => `<button class="story" data-u="${esc(u)}"><span class="ring">${avatar({ name: l[0].authorName, photoURL: l[0].authorPhoto })}</span><small>@${esc(l[0].authorUsername)}</small></button>`).join("");
+  box.onclick = e => {
+    const b = e.target.closest(".story"); if (!b) return;
+    if (b.hasAttribute("data-add")) return addStory(refresh);
+    viewStory(by.get(b.dataset.u), 0);
+  };
+}
+
+function viewStory(list, i) {
+  const s = list[i], m = openModal(`<div class="sv" style="background:${BG[(s.bg || 0) % BG.length]}"><b>@${esc(s.authorUsername)}</b><p>${esc(s.text)}</p><small>${i + 1}/${list.length} · ${ago(s.createdAt)}</small></div>`);
+  $(".sv", m).onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 2) { i + 1 < list.length ? viewStory(list, i + 1) : closeModal(); }
+    else if (i > 0) viewStory(list, i - 1);
+  };
+}
+
+function addStory(done) {
+  let bg = 0;
+  const m = openModal(`<h3>${t("story")}</h3><div class="sv" id="sp" style="background:${BG[0]}"><textarea id="stx" maxlength="200" placeholder="${t("storyPh")}"></textarea></div>
+    <div class="seg" id="sg">${BG.map((c, i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" style="background:${c}">&nbsp;</button>`).join("")}</div><button class="btn" id="ss">${t("shareStory")}</button>`);
+  $("#sg", m).onclick = e => {
+    const i = e.target.dataset.i; if (i == null) return; bg = +i;
+    $("#sp", m).style.background = BG[bg]; m.querySelectorAll("#sg button").forEach(b => b.classList.toggle("on", b === e.target));
+  };
+  $("#ss", m).onclick = async ev => {
+    const text = $("#stx", m).value.trim(); if (!text) return;
+    ev.target.disabled = true;
+    try {
+      const pr = state.profile;
+      await addDoc(collection(db, "stories"), { uid: state.user.uid, authorName: pr.name, authorUsername: pr.username, authorPhoto: pr.photoURL || "", text, bg, createdAt: serverTimestamp() });
+      closeModal(); done?.();
+    } catch (x) { toast(x.message || x.code); ev.target.disabled = false; }
+  };
+}
+
+// ---- chat.js ----
+
+const chatId = (a, b) => [a, b].sort().join("_");
+
+function renderChats(view, other) {
+  if (other) return openChat(view, other);
+  view.innerHTML = `<h2>${t("messages")}</h2><div id="cl"></div>`;
+  const un = onSnapshot(query(collection(db, "chats"), where("members", "array-contains", state.user.uid)), s => {
+    const rows = s.docs.map(d => d.data()).filter(c => c.last).sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+    $("#cl").innerHTML = rows.map(c => {
+      const o = c.members.find(m => m !== state.user.uid), i = c.memberInfo?.[o] || {};
+      return `<div class="item" data-o="${esc(o)}">${avatar(i)}<div class="grow"><b>${esc(i.name || "…")}</b><small>${esc(c.last)}</small></div></div>`;
+    }).join("") || `<p class="empty">${t("noChats")}</p>`;
+  });
+  state.unsubs.push(un);
+  $("#cl").onclick = e => { const i = e.target.closest("[data-o]"); if (i) nav("chats", i.dataset.o); };
+}
+
+async function openChat(view, other) {
+  const me = state.user.uid, id = chatId(me, other), cref = doc(db, "chats", id);
+  const o = (await getDoc(doc(db, "users", other))).data(); if (!o) return nav("chats");
+  // Creates the chat on first open, only touches member info afterwards (rules keep `members` immutable).
+  await setDoc(cref, { members: [me, other], memberInfo: { [me]: { name: state.profile.name, photoURL: state.profile.photoURL || "" }, [other]: { name: o.name, photoURL: o.photoURL || "" } }, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+  view.innerHTML = `<div class="chat"><div class="row" style="justify-content:flex-start"><button class="chip" id="bk">←</button>${avatar(o)}<b>${esc(o.name)}</b></div>
+    <div class="msgs" id="ms"></div><form class="send" id="sf"><input id="mi" maxlength="1000" placeholder="${t("typeMsg")}" autocomplete="off"><button class="btn">${t("send")}</button></form></div>`;
+  $("#bk").onclick = () => nav("chats");
+  state.unsubs.push(onSnapshot(query(collection(db, "chats", id, "messages"), orderBy("createdAt", "asc"), limitToLast(100)), s => {
+    const box = $("#ms"); if (!box) return;
+    box.innerHTML = s.docs.map(d => { const m = d.data(), dt = m.createdAt?.toDate?.(); return `<div class="bub ${m.from === me ? "me" : "them"}">${esc(m.text)}<small>${dt ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}</small></div>`; }).join("");
+    box.scrollTop = box.scrollHeight;
+  }));
+  $("#sf").onsubmit = async e => {
+    e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; $("#mi").value = "";
+    const b = writeBatch(db);
+    b.set(doc(collection(db, "chats", id, "messages")), { from: me, text: v, createdAt: serverTimestamp() });
+    b.update(cref, { last: v.slice(0, 80), updatedAt: serverTimestamp() });
+    await b.commit().catch(x => toast(x.code));
+  };
+}
+
+// ---- community.js ----
+
+async function renderCommunities(view, id) {
+  if (id) return renderCommunity(view, id);
+  view.innerHTML = `<h2>${t("communities")}</h2>
+    <form id="cf"><input id="cn" maxlength="50" placeholder="${t("commName")}" required><input id="cd" maxlength="120" placeholder="${t("commDesc")}"><button class="btn">${t("createCommunity")}</button></form><div id="cl"></div>`;
+  $("#cf").onsubmit = async e => {
+    e.preventDefault(); const name = $("#cn").value.trim(); if (!name) return;
+    try {
+      const r = await addDoc(collection(db, "communities"), { name, nameLower: name.toLowerCase(), desc: $("#cd").value.trim(), ownerUid: state.user.uid, createdAt: serverTimestamp() });
+      await setDoc(doc(db, "communities", r.id, "members", state.user.uid), { at: serverTimestamp() });
+      nav("communities", r.id);
+    } catch (x) { toast(x.code); }
+  };
+  const s = await getDocs(query(collection(db, "communities"), orderBy("createdAt", "desc"), limit(30)));
+  $("#cl").innerHTML = s.docs.map(d => `<div class="item" data-c="${d.id}"><span class="av ph">◎</span><div class="grow"><b>${esc(d.data().name)}</b><small>${esc(d.data().desc)}</small></div></div>`).join("") || `<p class="empty">${t("noComm")}</p>`;
+  $("#cl").onclick = e => { const i = e.target.closest("[data-c]"); if (i) nav("communities", i.dataset.c); };
+}
+
+async function renderCommunity(view, id) {
+  const cs = await getDoc(doc(db, "communities", id)); if (!cs.exists()) return nav("communities");
+  const c = cs.data(), mref = doc(db, "communities", id, "members", state.user.uid);
+  let joined = (await getDoc(mref)).exists(), n = (await getCountFromServer(collection(db, "communities", id, "members"))).data().count;
+  view.innerHTML = `<div class="row"><button class="chip" id="bk">←</button><button class="chip blue" id="jb"></button></div>
+    <div class="prof"><span class="av ph big">◎</span><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><small id="mc"></small><button class="composer" id="cmp">${t("whatsOnMind")}</button></div><div id="posts"></div>`;
+  const paint = () => { $("#jb").textContent = joined ? t("leave") : t("join"); $("#mc").textContent = `${n} ${t("members")}`; };
+  paint();
+  $("#bk").onclick = () => nav("communities");
+  $("#jb").onclick = async () => { try { if (joined) { await deleteDoc(mref); n--; } else { await setDoc(mref, { at: serverTimestamp() }); n++; } joined = !joined; paint(); } catch (x) { toast(x.code); } };
+  const load = async () => showPosts($("#posts"), (await getDocs(query(collection(db, "posts"), where("communityId", "==", id), orderBy("createdAt", "desc"), limit(30)))).docs);
+  $("#cmp").onclick = () => joined ? openCompose(load, id) : toast(t("mustJoin"));
+  load();
+}
+
+async function renderNotifications(view) {
+  const col = collection(db, "users", state.user.uid, "notifications");
+  const s = await getDocs(query(col, orderBy("createdAt", "desc"), limit(40)));
+  const txt = { like: "nLike", comment: "nComment", follow: "nFollow" };
+  view.innerHTML = `<h2>${t("notifications")}</h2>` + (s.docs.map(d => { const n = d.data(); return `<div class="item ${n.read ? "" : "unread"}" data-u="${esc(n.fromUid)}"><div class="grow"><b>${esc(n.fromName)}</b> ${t(txt[n.type] || "nLike")}<small>${ago(n.createdAt)}</small></div></div>`; }).join("") || `<p class="empty">${t("noNotif")}</p>`);
+  view.onclick = e => { const i = e.target.closest("[data-u]"); if (i) nav("profile", i.dataset.u); };
+  const unread = s.docs.filter(d => !d.data().read);
+  if (unread.length) { const b = writeBatch(db); unread.forEach(d => b.update(d.ref, { read: true })); b.commit().then(() => document.querySelectorAll(".dot").forEach(d => d.hidden = true)).catch(() => {}); }
+}
+
+// ---- admin.js ----
+
+let adminTab = "users";
+
+// UI is only a convenience: every action below is enforced server-side by firestore.rules (admins/{uid} must exist).
+async function renderAdmin(view) {
+  if (!state.isAdmin) { view.innerHTML = `<p class="empty">${t("denied")}</p>`; return; }
+  const [u, p] = await Promise.all([getCountFromServer(collection(db, "users")), getCountFromServer(collection(db, "posts"))]);
+  view.innerHTML = `<h2>${t("admin")}</h2><p class="mut">${t("users")}: ${u.data().count} · ${t("posts")}: ${p.data().count}</p>
+    <div class="tabs">${["users", "posts", "reports"].map(k => `<button data-k="${k}" class="${k === adminTab ? "on" : ""}">${t(k)}</button>`).join("")}</div><div id="ab"></div>`;
+  view.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { adminTab = b.dataset.k; renderAdmin(view); });
+  const box = $("#ab");
+  const list = async (c, f) => query(collection(db, c), orderBy("createdAt", "desc"), limit(50));
+  if (adminTab === "users") {
+    const s = await getDocs(await list("users"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td><b>${esc(x.name)}</b><br><small>@${esc(x.username)}</small></td><td><button class="chip" data-ban="${d.id}" data-b="${x.banned ? 1 : 0}">${x.banned ? t("unban") : t("ban")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => { const b = e.target.closest("[data-ban]"); if (!b) return; await updateDoc(doc(db, "users", b.dataset.ban), { banned: b.dataset.b !== "1" }).catch(x => toast(x.code)); renderAdmin(view); };
+  } else if (adminTab === "posts") {
+    const s = await getDocs(await list("posts"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td><small>@${esc(x.authorUsername)} · ${ago(x.createdAt)}</small><br>${esc((x.text || x.type).slice(0, 120))}</td><td><button class="chip" data-del="${d.id}">${t("del")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => { const b = e.target.closest("[data-del]"); if (!b) return; await deleteDoc(doc(db, "posts", b.dataset.del)).catch(x => toast(x.code)); renderAdmin(view); };
+  } else {
+    const s = await getDocs(await list("reports"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td>${esc(x.reason)}<br><small>post ${esc(x.postId)} · ${ago(x.createdAt)}</small></td><td><button class="chip" data-rp="${d.id}" data-post="${x.postId}">${t("del")}</button> <button class="chip" data-rp="${d.id}">${t("dismiss")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => {
+      const b = e.target.closest("[data-rp]"); if (!b) return;
+      try { if (b.dataset.post) await deleteDoc(doc(db, "posts", b.dataset.post)); await deleteDoc(doc(db, "reports", b.dataset.rp)); } catch (x) { toast(x.code); }
+      renderAdmin(view);
+    };
+  }
+}
+
+// ---- main.js ----
+
+const routes = { feed: renderFeed, search: renderSearch, chats: renderChats, communities: renderCommunities, notifications: renderNotifications, profile: renderProfile, admin: renderAdmin };
+let route = "feed", dotUn;
+
+function go(r, arg) {
+  route = r; state.unsubs.forEach(f => f()); state.unsubs = [];
+  document.querySelectorAll("[data-route]").forEach(b => b.classList.toggle("on", b.dataset.route === r));
+  routes[r]($("#view"), arg); scrollTo(0, 0);
+}
+state.go = go;
+
+applyLang();
+$("#lang").onclick = $("#lang0").onclick = () => { toggleLang(); if (!$("#app").hidden) go(route); };
+$("#mx").onclick = closeModal;
+$("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+document.querySelectorAll("[data-route]").forEach(b => b.onclick = () => go(b.dataset.route));
+
+if (!configured) show("setup");
+else initAuth(() => {
+  $("#nav-admin").hidden = !state.isAdmin;
+  dotUn?.();
+  dotUn = onSnapshot(query(collection(db, "users", state.user.uid, "notifications"), where("read", "==", false)), s => document.querySelectorAll(".dot").forEach(d => d.hidden = s.empty));
+  go("feed");
+});
+
+</script>
+</body>
+</html>
