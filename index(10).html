@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4fb">
+<title>BAVAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4fb;--s1:#ffffff;--s2:#efeafb;--line:#e3dcf4;--tx:#1b1530;--mut:#6b6488;--pu:#7c3aed;--pu2:#6d28d9;--bl:#2f7bff;--glow:#e6dcff;--navbg:#fffffff2;--hdbg:#f6f4fbee;--s1b:#faf8ff;--r:16px;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{font-family:Sora,system-ui,sans-serif;background:radial-gradient(900px 500px at 10% -10%,var(--glow) 0,transparent 60%),var(--bg);color:var(--tx);min-height:100dvh;font-size:15px}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0;outline:0}
+input:focus,textarea:focus{border-color:var(--bl);box-shadow:0 0 0 3px #2f7bff33}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.logo{font-weight:800;letter-spacing:.12em;background:linear-gradient(90deg,var(--pu2),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:34px}
+.logo.sm{font-size:22px}
+.mut,small{color:var(--mut)}
+.screen{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.card{width:min(420px,100%);background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:6px}
+.btn{background:linear-gradient(90deg,var(--pu),var(--bl));padding:12px 16px;border-radius:12px;font-weight:600;margin:6px 0;width:100%}
+.btn.ghost{background:var(--s2);border:1px solid var(--line)}
+.btn.google{background:#fff;color:#111}
+.btn:disabled{opacity:.5}
+.link{color:var(--pu2);margin-top:8px}
+.or{text-align:center;color:var(--mut);margin:8px 0;display:flex;align-items:center;gap:10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.seg{display:flex;gap:6px;background:var(--s2);padding:4px;border-radius:12px;margin:10px 0}
+.seg button{flex:1;padding:8px;border-radius:9px;color:var(--mut)}
+.seg button.on{background:var(--pu);color:#fff}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--s2)}
+.av.ph{display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--pu),var(--bl));color:#fff}
+.av.big{width:84px;height:84px;font-size:30px}
+.avpick{display:grid;justify-items:center;gap:6px;cursor:pointer}
+/* shell */
+#app{display:grid;grid-template-columns:230px minmax(0,640px);justify-content:center;gap:24px;max-width:1000px;margin:0 auto}
+#nav{position:sticky;top:0;height:100dvh;padding:20px 8px;display:flex;flex-direction:column;gap:4px}
+#nav .logo{margin:0 12px 18px}
+#nav button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;color:var(--mut);position:relative;text-align:left}
+#nav button i{font-style:normal;font-size:20px;width:24px;text-align:center}
+#nav button.on{background:var(--s2);color:var(--tx)}
+#nav button.on i{color:var(--bl)}
+#nav em{position:absolute;left:30px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bl)}
+.col{min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100dvh}
+.top{display:none}
+#view{padding:14px 16px 90px}
+h2{margin:6px 0 12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs button{padding:12px 14px;color:var(--mut);white-space:nowrap;border-bottom:2px solid transparent}
+.tabs button.on{color:#fff;border-color:var(--bl)}
+.composer{width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;color:var(--mut);margin-bottom:12px}
+.post{padding:16px;margin-bottom:14px;background:linear-gradient(180deg,var(--s1),var(--s1b));border:1px solid var(--line);border-radius:20px}
+.post header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.who{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.who small{display:block;font-size:12px}
+.txt{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.media{width:100%;max-height:520px;object-fit:cover;border-radius:var(--r);margin-top:6px;background:#000}
+.post footer{display:flex;gap:18px;margin-top:10px}
+.act,.ic{color:var(--mut)}
+.liked .act[data-act=like]{color:#ff4d8d}
+.opt{position:relative;display:block;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:6px 0;overflow:hidden}
+.opt b{position:absolute;inset:0 auto 0 0;background:#7c3aed55;z-index:0}
+.opt span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item .grow{flex:1;min-width:0}.item .grow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unread{background:#2f7bff14}
+.chip{padding:7px 12px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font-size:13px}
+.chip.blue{background:var(--bl);border-color:var(--bl)}
+.prof{text-align:center;display:grid;justify-items:center;gap:6px;padding:10px 0 16px}
+.stats{display:flex;gap:26px;margin:6px 0}
+.stats b{display:block;font-size:18px}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 150px)}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px 0}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;background:var(--s2);overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--pu),#4a5fe0);border-bottom-right-radius:4px}
+.bub.them{border-bottom-left-radius:4px}
+.bub small{display:block;font-size:10px;opacity:.7;text-align:right}
+.send{display:flex;gap:8px}.send .btn{width:auto}
+/* modal */
+#modal{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;z-index:50}
+.sheet{background:var(--s1);border:1px solid var(--line);width:min(560px,100%);max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:10px;font-size:26px;color:var(--mut)}
+.cl{max-height:40dvh;overflow:auto;margin:10px 0}
+.cm{padding:8px 0;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--bl);padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:90vw}
+#toast.on{opacity:1}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:760px){
+ #app{display:block}
+ .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:var(--hdbg);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+ .top div{display:flex;gap:6px}
+ .col{border:0}
+ #nav [data-route=chats],#nav [data-route=notifications]{display:none}
+ #nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:20}
+ #nav .logo{display:none}
+ #nav button{flex-direction:column;gap:2px;padding:6px 8px;font-size:10px}
+ #nav em{left:auto;right:6px;top:2px}
+ .chat{height:calc(100dvh - 210px)}
+}
+@media(min-width:761px){#modal{place-items:center}.sheet{border-radius:24px}#nav{}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v2: stories, top icons, pill tabs */
+.top .ic{position:relative;font-size:21px;padding:6px 10px;color:var(--mut)}
+.top .ic i{font-style:normal}.top .ic.on i{color:var(--bl)}
+.top .ic em{position:absolute;right:6px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bl)}
+.top div{display:flex;align-items:center;gap:6px}
+@media(min-width:761px){.top .logo{display:none}.top{justify-content:flex-end;padding:10px 16px;border-bottom:1px solid var(--line)}}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{display:grid;justify-items:center;gap:5px;flex:none;width:68px}
+.story small{font-size:11px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ring{position:relative;padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--pu2),var(--bl))}
+.ring .av{width:56px;height:56px;border:3px solid var(--bg)}
+.ring.add{background:var(--line)}
+.ring.add b{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--bl);display:grid;place-items:center;font-size:15px}
+.tabs{border-bottom:0;gap:8px;padding-bottom:4px}
+.tabs button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;border-bottom-width:1px}
+.tabs button.on{background:linear-gradient(90deg,var(--pu),var(--bl));border-color:transparent}
+.composer{background:linear-gradient(90deg,#7c3aed22,#2f7bff22)}
+.sv{min-height:260px;border-radius:20px;padding:22px;display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;margin:12px 0;color:#fff;cursor:pointer}
+.sv p{font-size:22px;font-weight:600;overflow-wrap:anywhere;line-height:1.4}
+.sv textarea{background:transparent;border:0;color:#fff;font-size:21px;text-align:center;resize:none;height:200px;box-shadow:none}
+.sv textarea::placeholder{color:#fff9}
+#sg button{height:30px}#sg button.on{outline:2px solid #fff}
+
+/* v3: profile like Instagram, search explore, settings */
+@media(min-width:761px){.top.plain{display:none}}
+.top b{font-size:16px}
+.pstat{display:flex;align-items:center;gap:22px;padding:8px 0}
+.pstat div{text-align:center}.pstat b{display:block;font-size:18px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btns .chip{padding:11px;border-radius:12px;font-weight:600;text-align:center}
+.ptabs{display:flex;border-bottom:1px solid var(--line);margin:6px 0 3px}
+.ptabs button{flex:1;padding:12px;color:var(--mut);border-bottom:2px solid transparent}
+.ptabs button.on{color:var(--tx);border-color:var(--bl)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
+.tile{aspect-ratio:1;display:grid;place-items:center;padding:8px;font-size:12px;line-height:1.3;text-align:center;overflow:hidden;color:#fff;border-radius:6px;position:relative}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile i{position:absolute;right:6px;top:4px;font-style:normal}
+.tile .pl{font-size:26px}
+.pills{display:flex;gap:8px;margin:12px 0}
+.pill{padding:8px 18px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.pill.on{background:linear-gradient(90deg,var(--pu),var(--bl));color:#fff;border-color:transparent}
+.menu button{display:flex;gap:14px;align-items:center;width:100%;padding:15px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:16px}
+.menu button .chip{margin-left:auto}
+.menu .danger{color:#ff6b8b}
+
+/* Clean Light fixes */
+.btn,.bub.me,.chip.blue,.pill.on{color:#fff}
+.btn.google{color:#111;border:1px solid var(--line)}
+.post{box-shadow:0 2px 14px #7c3aed14}
+
+/* v4: custom icons, reels, story viewer, media composer */
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.ico .d{fill:currentColor;fill-opacity:.1}
+#nav button.on .ico,.pill.on .ico,.top .ic.on .ico,.ptabs button.on .ico{stroke:url(#gr)}
+#nav button.on .ico .d,.ptabs button.on .ico .d{fill:url(#gr);fill-opacity:.22}
+.pill.on .ico{stroke:#fff}
+.ico.big{width:46px;height:46px;stroke:url(#gr)}.ico.big .d{fill:url(#gr);fill-opacity:.2}
+#nav button i{display:grid;place-items:center}
+.top .ic .ico{width:23px;height:23px}
+.top .ic.round{display:grid;place-items:center;border:1px solid var(--line);background:var(--s2)}
+.top .ic.round .ico{stroke:url(#gr);stroke-width:2.2}
+.act,.pill,.ptabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.post header .ic .ico{width:20px;height:20px}
+.liked .act[data-act=like] .ico{stroke:#ff4d8d}.liked .act[data-act=like] .ico .d{fill:#ff4d8d;fill-opacity:.9}
+.ring.add b .ico{width:13px;height:13px;stroke:#fff;stroke-width:2.8}
+.ring.seen{background:var(--line)}
+.menu button{gap:14px}.menu button .ico{stroke:url(#gr);width:26px;height:26px}.menu .danger .ico{stroke:#ff6b8b}
+.drop{display:grid;justify-items:center;gap:6px;padding:22px 12px;border:2px dashed var(--line);border-radius:18px;background:var(--s2);cursor:pointer;text-align:center;margin:8px 0}
+.drop small{color:var(--mut)}
+#pv .media,#spv .media,#rp{max-height:300px;margin:6px 0;width:100%;border-radius:14px;object-fit:contain;background:#000}
+#up{display:block;color:var(--pu2);margin:4px 0}
+.tile .pl{position:absolute;inset:0;display:grid;place-items:center}
+.tile .pl .ico{width:30px;height:30px;stroke:#fff;fill:#0006;filter:drop-shadow(0 1px 3px #0008)}
+.tile i{position:absolute;right:5px;top:4px;font-style:normal;display:grid}.tile i .ico{width:16px;height:16px;stroke:#fff}
+#view.fullbleed{padding:0}
+.reels{height:calc(100dvh - 140px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000;overscroll-behavior:contain}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden;display:flex}
+.reel video{width:100%;height:100%;object-fit:contain;background:#000}
+.rgrad{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.rside{position:absolute;right:10px;bottom:80px;display:grid;gap:18px;justify-items:center;color:#fff;z-index:2}
+.rside button{display:grid;justify-items:center;gap:3px;color:#fff;font-size:12px}
+.rside .ico{width:30px;height:30px;stroke:#fff;filter:drop-shadow(0 1px 3px #0008)}
+.reel.liked .rside [data-act=like] .ico{stroke:#ff4d8d}.reel.liked .rside [data-act=like] .ico .d{fill:#ff4d8d;fill-opacity:.9}
+.rinfo{position:absolute;left:14px;right:70px;bottom:16px;color:#fff;z-index:2}
+.rinfo .who{display:flex;gap:10px;align-items:center;font-weight:600}
+.rinfo p{margin-top:8px;font-size:14px;line-height:1.4;text-shadow:0 1px 3px #0008}
+@media(min-width:761px){.reels{height:calc(100dvh - 8px)}}
+#sview{position:fixed;inset:0;background:#000;z-index:90;color:#fff;display:flex;flex-direction:column}
+.svbars{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;gap:4px;padding:10px 10px 0;z-index:3}
+.svbars span{flex:1;height:3px;border-radius:3px;background:#fff4;overflow:hidden}.svbars b{display:block;height:100%;background:#fff;width:0}
+.svhead{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:0;right:0;display:flex;align-items:center;gap:10px;padding:8px 12px;z-index:4}
+.svhead>div{flex:1}.svhead small{display:block;color:#ffffffb0;font-size:12px}
+.svx{width:40px;height:40px;display:grid;place-items:center}.svx .ico{stroke:#fff}
+.svbody{flex:1;display:grid;place-items:center}
+.svbody img,.svbody video{width:100%;height:100%;object-fit:contain}
+.svbody p{font-size:26px;font-weight:700;text-align:center;padding:30px;line-height:1.35;overflow-wrap:anywhere;color:#fff}
+.svcap{position:absolute;left:0;right:0;bottom:0;padding:50px 18px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000b);z-index:3;font-size:15px}
+.svtap{position:absolute;top:80px;bottom:0;z-index:2}.svtap.l{left:0;width:38%}.svtap.r{right:0;width:62%}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
+<section id="setup" class="screen" hidden>
+  <div class="card"><h1 class="logo">BAVAL</h1>
+  <p><b>Firebase is not connected.</b> Open <code>js/firebase-config.js</code> and paste your Firebase web app config (see README.md). Nothing works until this is done.</p></div>
+</section>
+
+<section id="auth" class="screen" hidden>
+  <div class="card">
+    <h1 class="logo">BAVAL</h1>
+    <p class="mut" data-i18n="tagline"></p>
+    <div class="seg" id="auth-tabs">
+      <button data-m="email" class="on" data-i18n="email"></button>
+      <button data-m="phone" data-i18n="phone"></button>
+    </div>
+    <form id="f-email">
+      <input type="email" id="a-email" data-i18n-ph="email" required autocomplete="email">
+      <input type="password" id="a-pass" data-i18n-ph="password" minlength="6" required autocomplete="current-password">
+      <button class="btn" type="submit" data-i18n="signIn"></button>
+      <button class="btn ghost" type="button" id="a-up" data-i18n="signUp"></button>
+    </form>
+    <form id="f-phone" hidden>
+      <input type="tel" id="a-ph" placeholder="+91XXXXXXXXXX" autocomplete="tel">
+      <button class="btn" type="submit" id="a-send" data-i18n="sendOtp"></button>
+      <div id="otp-box" hidden>
+        <input id="a-otp" inputmode="numeric" maxlength="6" data-i18n-ph="otp">
+        <button class="btn" type="button" id="a-verify" data-i18n="verify"></button>
+      </div>
+    </form>
+    <div class="or"><span data-i18n="or"></span></div>
+    <button class="btn google" id="a-google" data-i18n="google"></button>
+    <div id="recaptcha"></div>
+    <button class="link" id="lang0">हिन्दी / English</button>
+  </div>
+</section>
+
+<section id="register" class="screen" hidden>
+  <form class="card" id="f-reg">
+    <h2 data-i18n="createProfile"></h2>
+    <label class="avpick"><span id="r-prev" class="av ph big">+</span>
+      <input type="file" id="r-photo" accept="image/*" hidden><small data-i18n="addPhoto"></small></label>
+    <input id="r-name" maxlength="50" data-i18n-ph="fullName" required>
+    <input id="r-user" maxlength="20" data-i18n-ph="username" required autocapitalize="off" autocomplete="off">
+    <small id="r-hint" class="mut"></small>
+    <textarea id="r-bio" maxlength="160" rows="3" data-i18n-ph="bio"></textarea>
+    <button class="btn" type="submit" data-i18n="finish"></button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <nav id="nav">
+    <h1 class="logo sm">BAVAL</h1>
+    <button data-route="feed"><i data-ic="home"></i><span data-i18n="home"></span></button>
+    <button data-route="search"><i data-ic="search"></i><span data-i18n="search"></span></button>
+    <button data-route="reels"><i data-ic="reels"></i><span data-i18n="reels"></span></button>
+    <button data-route="chats"><i data-ic="send"></i><span data-i18n="messages"></span></button>
+    <button data-route="communities"><i data-ic="comm"></i><span data-i18n="communities"></span></button>
+    <button data-route="notifications"><i data-ic="heart"></i><span data-i18n="notifications"></span><em class="dot" hidden></em></button>
+    <button data-route="profile"><i data-ic="me"></i><span data-i18n="profile"></span></button>
+    <button data-route="admin" id="nav-admin" hidden><i data-ic="sliders"></i><span data-i18n="admin"></span></button>
+  </nav>
+  <div class="col">
+    <header class="top" id="top"></header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="sheet"><button class="x" id="mx" aria-label="Close">×</button><div id="mc"></div></div></div>
+<div id="sview" hidden></div>
+<div id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, runTransaction, serverTimestamp, collection, query, where, orderBy, limit, startAt, endAt, getDocs, addDoc, updateDoc, deleteDoc, writeBatch, increment, getCountFromServer, Timestamp, limitToLast, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+// ---- firebase-config.js ----
+// Firebase WEB app config (public identifiers, not secrets). Security comes from firestore.rules / storage.rules.
+// NEVER put a service-account key or any admin credential in this project.
+const firebaseConfig = {
+  apiKey: "AIzaSyAB7E6GbdX11Tbm6x7H9gLUxGlA084sHPg",
+  authDomain: "baval-88fe9.firebaseapp.com",
+  projectId: "baval-88fe9",
+  storageBucket: "baval-88fe9.firebasestorage.app",
+  messagingSenderId: "295166153223",
+  appId: "1:295166153223:web:e3906282170b435b4dd0a2"
+};
+
+// ---- media-config.js ----
+// Free photo/video hosting through Cloudinary (unsigned uploads straight from the browser).
+// 1) Create a free Cloudinary account, 2) copy the "Cloud name", 3) create an UNSIGNED upload preset, 4) paste both below.
+// These two values are not secrets; the preset only allows uploading (no deleting/listing). Never put an API secret here.
+const mediaConfig = { cloudName: "YOUR_CLOUD_NAME", uploadPreset: "YOUR_UPLOAD_PRESET" };
+const mediaConfigured = !Object.values(mediaConfig).some(v => String(v).startsWith("YOUR_"));
+
+// ---- firebase.js ----
+
+const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
+const app = configured ? initializeApp(firebaseConfig) : null;
+const auth = app && getAuth(app);
+// Auto long-polling copes with slow/blocked mobile networks; the local cache makes repeat loads fast.
+function makeDb(a) {
+  try { return initializeFirestore(a, { experimentalAutoDetectLongPolling: true, localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+  catch (e) { return getFirestore(a); }
+}
+const db = app && makeDb(app);
+const storage = app && getStorage(app);
+
+// ---- util.js ----
+const $ = (s, r = document) => r.querySelector(s);
+const state = { user: null, profile: null, isAdmin: false, unsubs: [], go: null };
+const nav = (r, a) => state.go(r, a);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => (typeof u === "string" && (u.startsWith("https://") || u.startsWith("data:image/jpeg;base64,")) ? esc(u) : "");
+// Profile photos are shrunk to a 128px square JPEG (~5 KB) and stored inside the user document, so no Firebase Storage is needed.
+function compressImage(file, max = 128) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = max;
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, max, max);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.75));
+    };
+    img.onerror = () => rej(new Error("Invalid image")); img.src = url;
+  });
+}
+function toast(m) {
+  const t = $("#toast"); t.textContent = m; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800);
+}
+function ago(ts) {
+  if (!ts?.seconds) return "…";
+  const s = Math.max(0, Date.now() / 1000 - ts.seconds);
+  if (s < 60) return "now";
+  if (s < 3600) return Math.floor(s / 60) + "m";
+  if (s < 86400) return Math.floor(s / 3600) + "h";
+  return Math.floor(s / 86400) + "d";
+}
+function avatar(u, cls = "") {
+  const url = safeUrl(u.photoURL);
+  return url ? `<img class="av ${cls}" src="${url}" alt="">` : `<span class="av ph ${cls}">${esc((u.name || "?")[0].toUpperCase())}</span>`;
+}
+function openModal(html) {
+  $("#mc").innerHTML = html; $("#modal").hidden = false;
+  return $("#mc");
+}
+const closeModal = () => { $("#modal").hidden = true; $("#mc").innerHTML = ""; };
+
+// ---- custom icon set (24px, rounded strokes, duotone fill; gradient when active) ----
+const IC = {
+  home: '<path class="d" d="M4 11.2 12 4l8 7.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.2H5.5A1.5 1.5 0 0 1 4 19z"/>',
+  search: '<circle class="d" cx="10.5" cy="10.5" r="6.2"/><path d="m15.4 15.4 4.6 4.6"/><path d="M8 9.4a3 3 0 0 1 2.2-1.5" opacity=".55"/>',
+  reels: '<rect class="d" x="3.5" y="3.5" width="17" height="17" rx="5.5"/><path d="M10 8.8v6.4l5.2-3.2z"/><path d="M3.6 9.6c3.6-1.6 8.6-2.2 16.8 0" opacity=".45"/>',
+  comm: '<circle class="d" cx="12" cy="8.2" r="3.4"/><circle class="d" cx="6.3" cy="15.6" r="3.4"/><circle class="d" cx="17.7" cy="15.6" r="3.4"/>',
+  me: '<circle class="d" cx="12" cy="8.6" r="3.7"/><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/>',
+  heart: '<path class="d" d="M12 20.2S4 15.4 4 9.6A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.6c0 5.8-8 10.6-8 10.6z"/>',
+  send: '<path class="d" d="M20.5 3.5 3.8 10.4l6.3 2.6 2.6 6.3z"/><path d="m10.1 13 4.5-4.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle class="d" cx="15" cy="8" r="2.2"/><circle class="d" cx="9" cy="16" r="2.2"/>',
+  comment: '<path class="d" d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/>',
+  share: '<path d="M12 15V4M8 7.5 12 3.5l4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/>',
+  post: '<rect class="d" x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  story: '<circle class="d" cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.6"/><path d="M12 8.5v7M8.5 12h7"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  play: '<path class="d" d="M8 5.5v13l11-6.5z"/>',
+  vol: '<path class="d" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>',
+  mute: '<path class="d" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="m16 9 4 6M20 9l-4 6"/>',
+  trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7"/>',
+  flag: '<path d="M6 20V4"/><path class="d" d="M6 5h11l-2.5 3.5L17 12H6"/>',
+  poll: '<rect class="d" x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15v-3M12 15V8M16 15v-5"/>',
+  image: '<rect class="d" x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.2 3-2.5 4 3.8"/>',
+  bolt: '<path class="d" d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+  compass: '<circle class="d" cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/>',
+  globe: '<circle class="d" cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+  logout: '<path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H9M15 8l4 4-4 4M19 12H9"/>'
+};
+const ic = (n, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ""}</svg>`;
+
+// ---- media helpers (Cloudinary URLs; transformations make thumbnails small and fast) ----
+const cld = (u, tr) => (typeof u === "string" && u.includes("/upload/") ? u.replace("/upload/", `/upload/${tr}/`) : u);
+const imgThumb = u => cld(u, "w_480,h_480,c_fill,q_auto,f_auto");
+const imgFull = u => cld(u, "w_1080,c_limit,q_auto,f_auto");
+const vidPoster = u => cld(u, "so_0,w_480,h_480,c_fill,q_auto").replace(/\.[^./?]+$/, ".jpg");
+const vidPosterFull = u => cld(u, "so_0,w_720,c_limit,q_auto").replace(/\.[^./?]+$/, ".jpg");
+
+function shrinkImage(file, max = 1600, q = 0.82) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => (b ? res(b) : rej(new Error("Invalid image"))), "image/jpeg", q);
+    };
+    img.onerror = () => rej(new Error("Invalid image")); img.src = url;
+  });
+}
+function videoDuration(file) {
+  return new Promise((res, rej) => {
+    const v = document.createElement("video"), url = URL.createObjectURL(file); v.preload = "metadata";
+    v.onloadedmetadata = () => { URL.revokeObjectURL(url); res(v.duration); };
+    v.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Invalid video")); }; v.src = url;
+  });
+}
+function uploadMedia(file, onProgress) {
+  return new Promise((res, rej) => {
+    if (!mediaConfigured) { const e = new Error("media off"); e.code = "media_off"; return rej(e); }
+    const fd = new FormData(); fd.append("file", file, file.name || "upload.jpg"); fd.append("upload_preset", mediaConfig.uploadPreset);
+    const x = new XMLHttpRequest();
+    x.open("POST", `https://api.cloudinary.com/v1_1/${mediaConfig.cloudName}/auto/upload`);
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress?.(Math.round(e.loaded / e.total * 100)); };
+    x.onload = () => { try { const j = JSON.parse(x.responseText); (x.status < 300 && j.secure_url) ? res(j.secure_url) : rej(new Error(j.error?.message || "Upload failed")); } catch (e) { rej(new Error("Upload failed")); } };
+    x.onerror = () => rej(new Error("Network error")); x.send(fd);
+  });
+}
+
+// ---- i18n.js ----
+const D = {
+  en: { tagline:"Share. Pulse. Belong.", email:"Email", password:"Password", phone:"Phone", signIn:"Sign in", signUp:"Create account", sendOtp:"Send OTP", otp:"6-digit OTP", verify:"Verify & continue", or:"or", google:"Continue with Google",
+    createProfile:"Create your profile", addPhoto:"Add profile photo", fullName:"Full name", username:"@username (letters, numbers, _ .)", bio:"Bio (max 160 characters)", finish:"Finish",
+    home:"Home", search:"Search", messages:"Messages", communities:"Communities", notifications:"Alerts", profile:"Profile", admin:"Admin", logout:"Log out",
+    foryou:"For You", following:"Following", pulse:"Pulse", discover:"Discover", whatsOnMind:"What's on your mind?", newPost:"New post", post:"Post", text:"Text", photo:"Photo", video:"Video", poll:"Poll", option:"Option", writeSomething:"Write something…",
+    comments:"Comments", addComment:"Add a comment…", send:"Send", noComments:"No comments yet. Start the conversation.", noPosts:"Nothing here yet.", noFollowing:"Follow people to fill this feed.",
+    follow:"Follow", unfollow:"Following", message:"Message", editBio:"Edit bio", followers:"Followers", posts:"Posts",
+    searchPh:"Search @username or community", noResults:"No results.", typeMsg:"Message…", noChats:"No chats yet. Open a profile and tap Message.", back:"Back",
+    createCommunity:"Create community", commName:"Community name", commDesc:"What is it about?", create:"Create", join:"Join", leave:"Leave", members:"members", noComm:"No communities yet. Create the first one.", mustJoin:"Join to post here.",
+    nLike:"liked your post", nComment:"commented on your post", nFollow:"started following you", noNotif:"You're all caught up.",
+    taken:"That username is taken.", free:"Username is available.", badUsername:"Use 3–20 letters, numbers, _ or .", fileBig:"File is too large.", denied:"Admins only.", users:"Users", reports:"Reports", ban:"Ban", unban:"Unban", del:"Delete", dismiss:"Dismiss", reason:"Why are you reporting this?", reported:"Report sent.", voted:"You already voted.", copied:"Link copied.", banned:"This account is suspended.", story:"Story", yourStory:"Your story", shareStory:"Share story", storyPh:"Write your story (visible for 24 hours)…", settings:"Settings", posting:"Posting…", reels:"Reels", newReel:"New reel", shareReel:"Share reel", chooseVideo:"Choose a video", chooseImage:"Choose a photo", maxTwoMin:"Up to 2 minutes, 100 MB", caption:"Add a caption…", uploading:"Uploading", tooLong:"Video must be 2 minutes or shorter.", tooBig:"File is too large (max 100 MB).", mediaOff:"Photo/video upload is not set up yet (Cloudinary keys missing).", noReels:"No reels yet. Be the first to share one!", pickVideo:"Please choose a video.", language:"Language", editProfile:"Edit profile", shareProfile:"Share profile", save:"Save", newStory:"New story", pulseDesc:"Most-liked posts right now", discoverDesc:"Newest photo and video posts", noFollowList:"Not following anyone yet.", pickFile:"Choose a file first.", pollMin:"Add at least 2 options." },
+  hi: { tagline:"शेयर करें। पल्स देखें। जुड़ें।", email:"ईमेल", password:"पासवर्ड", phone:"फ़ोन", signIn:"साइन इन", signUp:"खाता बनाएँ", sendOtp:"OTP भेजें", otp:"6 अंकों का OTP", verify:"सत्यापित करें", or:"या", google:"Google से जारी रखें",
+    createProfile:"अपनी प्रोफ़ाइल बनाएँ", addPhoto:"प्रोफ़ाइल फ़ोटो जोड़ें", fullName:"पूरा नाम", username:"@यूज़रनेम (अक्षर, अंक, _ .)", bio:"बायो (160 अक्षर तक)", finish:"पूरा करें",
+    home:"होम", search:"खोजें", messages:"संदेश", communities:"कम्युनिटी", notifications:"सूचना", profile:"प्रोफ़ाइल", admin:"एडमिन", logout:"लॉग आउट",
+    foryou:"आपके लिए", following:"फ़ॉलोइंग", pulse:"पल्स", discover:"डिस्कवर", whatsOnMind:"आप क्या सोच रहे हैं?", newPost:"नई पोस्ट", post:"पोस्ट करें", text:"टेक्स्ट", photo:"फ़ोटो", video:"वीडियो", poll:"पोल", option:"विकल्प", writeSomething:"कुछ लिखें…",
+    comments:"कमेंट", addComment:"कमेंट लिखें…", send:"भेजें", noComments:"अभी कोई कमेंट नहीं। बातचीत शुरू करें।", noPosts:"यहाँ अभी कुछ नहीं है।", noFollowing:"फ़ीड भरने के लिए लोगों को फ़ॉलो करें।",
+    follow:"फ़ॉलो", unfollow:"फ़ॉलो किया", message:"संदेश", editBio:"बायो बदलें", followers:"फ़ॉलोअर्स", posts:"पोस्ट",
+    searchPh:"@यूज़रनेम या कम्युनिटी खोजें", noResults:"कोई परिणाम नहीं।", typeMsg:"संदेश…", noChats:"अभी कोई चैट नहीं। प्रोफ़ाइल खोलकर संदेश दबाएँ।", back:"वापस",
+    createCommunity:"कम्युनिटी बनाएँ", commName:"कम्युनिटी का नाम", commDesc:"यह किस बारे में है?", create:"बनाएँ", join:"जुड़ें", leave:"छोड़ें", members:"सदस्य", noComm:"अभी कोई कम्युनिटी नहीं। पहली बनाएँ।", mustJoin:"यहाँ पोस्ट करने के लिए जुड़ें।",
+    nLike:"ने आपकी पोस्ट पसंद की", nComment:"ने आपकी पोस्ट पर कमेंट किया", nFollow:"ने आपको फ़ॉलो किया", noNotif:"सब देख लिया।",
+    taken:"यह यूज़रनेम पहले से लिया जा चुका है।", free:"यूज़रनेम उपलब्ध है।", badUsername:"3–20 अक्षर, अंक, _ या . का उपयोग करें", fileBig:"फ़ाइल बहुत बड़ी है।", denied:"सिर्फ़ एडमिन के लिए।", users:"यूज़र", reports:"रिपोर्ट", ban:"बैन", unban:"अनबैन", del:"हटाएँ", dismiss:"खारिज करें", reason:"आप इसकी रिपोर्ट क्यों कर रहे हैं?", reported:"रिपोर्ट भेज दी गई।", voted:"आप पहले ही वोट कर चुके हैं।", copied:"लिंक कॉपी हुआ।", banned:"यह खाता निलंबित है।", story:"स्टोरी", yourStory:"आपकी स्टोरी", shareStory:"स्टोरी शेयर करें", storyPh:"अपनी स्टोरी लिखें (24 घंटे दिखेगी)…", settings:"सेटिंग", posting:"पोस्ट हो रही है…", reels:"रील्स", newReel:"नई रील", shareReel:"रील शेयर करें", chooseVideo:"वीडियो चुनें", chooseImage:"फ़ोटो चुनें", maxTwoMin:"2 मिनट तक, 100 MB तक", caption:"कैप्शन लिखें…", uploading:"अपलोड हो रहा है", tooLong:"वीडियो 2 मिनट या उससे छोटा होना चाहिए।", tooBig:"फ़ाइल बहुत बड़ी है (अधिकतम 100 MB)।", mediaOff:"फ़ोटो/वीडियो अपलोड अभी चालू नहीं है (Cloudinary की जानकारी नहीं डाली)।", noReels:"अभी कोई रील नहीं। पहली रील आप डालिए!", pickVideo:"कृपया वीडियो चुनें।", language:"भाषा", editProfile:"प्रोफ़ाइल बदलें", shareProfile:"प्रोफ़ाइल शेयर करें", save:"सेव करें", newStory:"नई स्टोरी", pulseDesc:"अभी सबसे ज़्यादा लाइक वाली पोस्ट", discoverDesc:"नई फ़ोटो और वीडियो पोस्ट", noFollowList:"अभी किसी को फ़ॉलो नहीं किया।", pickFile:"पहले फ़ाइल चुनें।", pollMin:"कम से कम 2 विकल्प जोड़ें।" }
+};
+let lang = localStorage.getItem("lang") || (navigator.language?.startsWith("hi") ? "hi" : "en");
+const getLang = () => lang;
+const t = k => D[lang][k] ?? D.en[k] ?? k;
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  const b = document.getElementById("lang"); if (b) b.textContent = lang === "en" ? "हिं" : "EN";
+}
+function toggleLang() { lang = lang === "en" ? "hi" : "en"; localStorage.setItem("lang", lang); applyLang(); }
+
+// ---- auth.js ----
+
+const show = id => ["auth", "register", "app", "setup"].forEach(s => $("#" + s).hidden = s !== id);
+const USER_RE = /^[a-z0-9_.]{3,20}$/;
+const cleanUser = v => v.trim().toLowerCase().replace(/^@/, "");
+const fail = e => toast((e.code || e.message || "Error").replace("auth/", "").replace(/-/g, " "));
+
+function initAuth(onReady) {
+  // Email / password
+  $("#f-email").onsubmit = async e => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, $("#a-email").value, $("#a-pass").value); } catch (x) { fail(x); } };
+  $("#a-up").onclick = async () => {
+    if (!$("#f-email").reportValidity()) return;
+    try { await createUserWithEmailAndPassword(auth, $("#a-email").value, $("#a-pass").value); } catch (x) { fail(x); }
+  };
+  // Google
+  $("#a-google").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (x) { fail(x); } };
+  // Phone OTP (needs Phone provider enabled + authorised domain)
+  let verifier, confirmation;
+  $("#auth-tabs").onclick = e => {
+    const m = e.target.dataset.m; if (!m) return;
+    document.querySelectorAll("#auth-tabs button").forEach(b => b.classList.toggle("on", b === e.target));
+    $("#f-email").hidden = m !== "email"; $("#f-phone").hidden = m !== "phone";
+  };
+  $("#f-phone").onsubmit = async e => {
+    e.preventDefault();
+    try {
+      verifier ||= new RecaptchaVerifier(auth, "recaptcha", { size: "invisible" });
+      confirmation = await signInWithPhoneNumber(auth, $("#a-ph").value.trim(), verifier);
+      $("#otp-box").hidden = false;
+    } catch (x) { fail(x); verifier?.clear(); verifier = null; }
+  };
+  $("#a-verify").onclick = async () => { try { await confirmation.confirm($("#a-otp").value.trim()); } catch (x) { fail(x); } };
+
+  // Registration form
+  let timer;
+  $("#r-user").oninput = () => {
+    clearTimeout(timer); const u = cleanUser($("#r-user").value), h = $("#r-hint");
+    if (!USER_RE.test(u)) { h.textContent = t("badUsername"); return; }
+    timer = setTimeout(async () => { h.textContent = (await getDoc(doc(db, "usernames", u))).exists() ? t("taken") : t("free"); }, 350);
+  };
+  $("#r-photo").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const p = $("#r-prev"); p.outerHTML = `<img id="r-prev" class="av big" src="${URL.createObjectURL(f)}" alt="">`;
+  };
+  $("#f-reg").onsubmit = async e => {
+    e.preventDefault();
+    const uid = auth.currentUser.uid, u = cleanUser($("#r-user").value), name = $("#r-name").value.trim(), bio = $("#r-bio").value.trim();
+    if (!USER_RE.test(u)) return toast(t("badUsername"));
+    const btn = e.submitter; btn.disabled = true;
+    try {
+      if ((await getDoc(doc(db, "usernames", u))).exists()) throw new Error(t("taken"));
+      let photoURL = ""; const f = $("#r-photo").files[0];
+      if (f) photoURL = await compressImage(f);
+      // Atomic: username reservation + profile are created together; fails if someone else took the username meanwhile.
+      await runTransaction(db, async tx => {
+        const uref = doc(db, "usernames", u);
+        if ((await tx.get(uref)).exists()) throw new Error(t("taken"));
+        tx.set(uref, { uid });
+        tx.set(doc(db, "users", uid), { name, username: u, bio, photoURL, banned: false, createdAt: serverTimestamp() });
+      });
+      await boot(uid, onReady);
+    } catch (x) { toast(x.message || x.code); } finally { btn.disabled = false; }
+  };
+
+  onAuthStateChanged(auth, async user => {
+    state.user = user;
+    if (!user) { state.profile = null; state.isAdmin = false; return show("auth"); }
+    await boot(user.uid, onReady);
+  });
+}
+
+async function boot(uid, onReady) {
+  const s = await getDoc(doc(db, "users", uid));
+  if (!s.exists()) return show("register");
+  if (s.data().banned) { toast(t("banned")); return signOut(auth); }
+  state.profile = { id: uid, ...s.data() };
+  state.isAdmin = (await getDoc(doc(db, "admins", uid)).catch(() => null))?.exists() || false; // UI hint only; rules enforce real access
+  show("app"); onReady();
+}
+const logout = () => signOut(auth);
+
+// ---- feed.js ----
+
+const P = () => collection(db, "posts");
+
+// Home = stories + one "For You" feed (newest posts), Instagram style, no tabs.
+function renderFeed(view) {
+  view.innerHTML = `<div class="stories" id="st"></div><div id="posts"></div>`;
+  loadStories($("#st"), () => renderFeed(view));
+  getDocs(query(P(), orderBy("createdAt", "desc"), limit(20)))
+    .then(sn => showPosts($("#posts"), sn.docs, t("noPosts")))
+    .catch(e => { $("#posts").innerHTML = `<p class="empty">${esc(e.code || e.message)}</p>`; });
+}
+
+function showPosts(box, docs, emptyMsg) {
+  box.innerHTML = docs.map(card).join("") || `<p class="empty">${emptyMsg || t("noPosts")}</p>`;
+  box.onclick = e => handle(e, box);
+  box.querySelectorAll(".post").forEach(async a => {
+    if ((await getDoc(doc(db, "posts", a.dataset.id, "likes", state.user.uid))).exists()) a.classList.add("liked");
+  });
+}
+
+function card(d) {
+  const p = d.data(), m = p.mediaURL || "", own = p.uid === state.user.uid || state.isAdmin;
+  const poll = p.type === "poll" ? (() => {
+    const tot = (p.pollCounts || []).reduce((a, b) => a + b, 0) || 1;
+    return (p.pollOptions || []).map((o, i) => `<button class="opt" data-act="vote" data-i="${i}"><b style="width:${Math.round(p.pollCounts[i] / tot * 100)}%"></b><span>${esc(o)}<em>${p.pollCounts[i]}</em></span></button>`).join("");
+  })() : "";
+  const media = p.type === "photo" && safeUrl(m) ? `<img class="media" loading="lazy" src="${safeUrl(imgFull(m))}" alt="">`
+    : (p.type === "video" || p.type === "reel") && safeUrl(m) ? `<video class="media" controls playsinline preload="none" poster="${safeUrl(vidPosterFull(m))}" src="${safeUrl(m)}"></video>` : "";
+  return `<article class="post" data-id="${d.id}" data-uid="${esc(p.uid)}">
+    <header><div class="who" data-user="${esc(p.uid)}">${avatar({ name: p.authorName, photoURL: p.authorPhoto })}<div><b>${esc(p.authorName)}</b><small>@${esc(p.authorUsername)} · ${ago(p.createdAt)}</small></div></div>
+    <button class="ic" data-act="${own ? "del" : "rep"}" aria-label="${own ? t("del") : "report"}">${ic(own ? "trash" : "flag")}</button></header>
+    ${p.text ? `<p class="txt">${esc(p.text)}</p>` : ""}${media}${poll}
+    <footer><button class="act" data-act="like"><span class="h">${ic("heart")}</span> <span class="lc">${p.likeCount || 0}</span></button>
+      <button class="act" data-act="cmt">${ic("comment")} <span class="cc">${p.commentCount || 0}</span></button><button class="act" data-act="share">${ic("share")}</button></footer></article>`;
+}
+
+async function handle(e, box) {
+  const who = e.target.closest("[data-user]"); if (who) { closeModal(); return nav("profile", who.dataset.user); }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const art = b.closest(".post"), id = art.dataset.id, act = b.dataset.act;
+  try {
+    if (act === "like") return await toggleLike(art, id);
+    if (act === "cmt") return openComments(art, id);
+    if (act === "share") return sharePost(art.querySelector(".txt")?.textContent || "BAVAL");
+    if (act === "vote") return await vote(id, +b.dataset.i);
+    if (act === "del") { await deleteDoc(doc(db, "posts", id)); return art.remove(); }
+    if (act === "rep") {
+      const reason = prompt(t("reason")); if (!reason) return;
+      await addDoc(collection(db, "reports"), { postId: id, postUid: art.dataset.uid, reason: reason.slice(0, 300), reporterUid: state.user.uid, createdAt: serverTimestamp() });
+      toast(t("reported"));
+    }
+  } catch (x) { toast(x.message || x.code); }
+}
+
+async function toggleLike(art, id) {
+  const uid = state.user.uid, liked = art.classList.contains("liked"), b = writeBatch(db);
+  if (liked) { b.delete(doc(db, "posts", id, "likes", uid)); b.update(doc(db, "posts", id), { likeCount: increment(-1) }); }
+  else { b.set(doc(db, "posts", id, "likes", uid), { at: serverTimestamp() }); b.update(doc(db, "posts", id), { likeCount: increment(1) }); }
+  await b.commit();
+  const lc = art.querySelector(".lc"); lc.textContent = +lc.textContent + (liked ? -1 : 1);
+  art.classList.toggle("liked", !liked);
+  if (!liked) notify(art.dataset.uid, "like", id);
+}
+
+async function notify(toUid, type, postId = null) {
+  if (toUid === state.user.uid) return;
+  await addDoc(collection(db, "users", toUid, "notifications"), { type, fromUid: state.user.uid, fromName: state.profile.name, postId, read: false, createdAt: serverTimestamp() }).catch(() => {});
+}
+
+async function vote(id, i) {
+  try {
+    await runTransaction(db, async tx => {
+      const pr = doc(db, "posts", id), vr = doc(db, "posts", id, "votes", state.user.uid);
+      const [ps, vs] = await Promise.all([tx.get(pr), tx.get(vr)]);
+      if (vs.exists()) throw new Error(t("voted"));
+      const c = [...ps.data().pollCounts]; c[i]++;
+      tx.set(vr, { i }); tx.update(pr, { pollCounts: c });
+    });
+    const art = document.querySelector(`.post[data-id="${id}"]`), opts = art.querySelectorAll(".opt");
+    const counts = [...opts].map((o, k) => +o.querySelector("em").textContent + (k === i ? 1 : 0)), tot = counts.reduce((a, b) => a + b, 0);
+    opts.forEach((o, k) => { o.querySelector("em").textContent = counts[k]; o.querySelector("b").style.width = Math.round(counts[k] / tot * 100) + "%"; });
+  } catch (x) { toast(x.message); }
+}
+
+function openComments(art, id) {
+  const m = openModal(`<h3>${t("comments")}</h3><div id="cl" class="cl"></div><form id="cf" class="send"><input id="ci" maxlength="500" placeholder="${t("addComment")}"><button class="btn">${t("send")}</button></form>`);
+  const load = async () => {
+    const s = await getDocs(query(collection(db, "posts", id, "comments"), orderBy("createdAt", "asc"), limit(100)));
+    $("#cl", m).innerHTML = s.docs.map(d => { const c = d.data(); return `<div class="cm"><b>@${esc(c.authorUsername)}</b> <small>${ago(c.createdAt)}</small><p class="txt">${esc(c.text)}</p></div>`; }).join("") || `<p class="empty">${t("noComments")}</p>`;
+  };
+  load();
+  $("#cf", m).onsubmit = async e => {
+    e.preventDefault(); const v = $("#ci", m).value.trim(); if (!v) return;
+    try {
+      const b = writeBatch(db);
+      b.set(doc(collection(db, "posts", id, "comments")), { uid: state.user.uid, authorUsername: state.profile.username, text: v, createdAt: serverTimestamp() });
+      b.update(doc(db, "posts", id), { commentCount: increment(1) });
+      await b.commit(); $("#ci", m).value = "";
+      const cc = art.querySelector(".cc"); cc.textContent = +cc.textContent + 1;
+      notify(art.dataset.uid, "comment", id); load();
+    } catch (x) { toast(x.message || x.code); }
+  };
+}
+
+const errMsg = x => (x?.code === "media_off" ? t("mediaOff") : x?.message || x?.code || "Error");
+const prog = (m, p) => { const e = $("#up", m); if (e) e.textContent = `${t("uploading")} ${p}%`; };
+async function sharePost(text) {
+  const d = { title: "BAVAL", text, url: location.origin + location.pathname };
+  if (navigator.share) return navigator.share(d).catch(() => {});
+  await navigator.clipboard.writeText(d.url).catch(() => {}); toast(t("copied"));
+}
+// Checks a chosen file before upload: photos are shrunk (fast upload), videos must be <= 2 minutes and <= 100 MB.
+async function prepare(file, kind) {
+  if (!mediaConfigured) { const e = new Error("media off"); e.code = "media_off"; throw e; }
+  if (kind === "image") { if (!file.type.startsWith("image/")) throw new Error(t("pickFile")); return shrinkImage(file); }
+  if (!file.type.startsWith("video/")) throw new Error(t("pickVideo"));
+  if (file.size > 100e6) throw new Error(t("tooBig"));
+  if ((await videoDuration(file)) > 120.5) throw new Error(t("tooLong"));
+  return file;
+}
+const author = () => ({ uid: state.user.uid, authorName: state.profile.name, authorUsername: state.profile.username, authorPhoto: state.profile.photoURL || "" });
+
+function openCompose(done, communityId = null) {
+  let type = "text", file = null;
+  const m = openModal(`<h3>${t("newPost")}</h3><div class="seg" id="tp">${["text", "photo", "video", "poll"].map(k => `<button type="button" data-k="${k}" class="${k === "text" ? "on" : ""}">${t(k)}</button>`).join("")}</div>
+    <textarea id="pt" rows="4" maxlength="2000" placeholder="${t("writeSomething")}"></textarea>
+    <input type="file" id="pf" hidden><label class="drop" id="pd" for="pf" hidden><span id="pi"></span><b id="pb"></b><small>${t("maxTwoMin")}</small></label><div id="pv"></div>
+    <div id="pl" hidden>${[1, 2, 3, 4].map(i => `<input class="po" maxlength="60" placeholder="${t("option")} ${i}">`).join("")}</div>
+    <small id="up"></small><button class="btn" id="ps">${t("post")}</button>`);
+  $("#tp", m).onclick = e => {
+    const k = e.target.dataset.k; if (!k) return; type = k; file = null; $("#pv", m).innerHTML = "";
+    m.querySelectorAll("#tp button").forEach(b => b.classList.toggle("on", b === e.target));
+    const f = $("#pf", m); f.value = ""; $("#pl", m).hidden = k !== "poll";
+    const media = k === "photo" || k === "video"; $("#pd", m).hidden = !media;
+    if (media) { f.accept = k === "photo" ? "image/*" : "video/*"; $("#pi", m).innerHTML = ic(k === "photo" ? "image" : "reels", "big"); $("#pb", m).textContent = t(k === "photo" ? "chooseImage" : "chooseVideo"); }
+  };
+  $("#pf", m).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      file = await prepare(f, type === "photo" ? "image" : "video"); const u = URL.createObjectURL(file);
+      $("#pv", m).innerHTML = type === "photo" ? `<img class="media" src="${u}" alt="">` : `<video class="media" src="${u}" controls playsinline></video>`;
+    } catch (x) { file = null; toast(errMsg(x)); }
+  };
+  $("#ps", m).onclick = async ev => {
+    const btn = ev.target, text = $("#pt", m).value.trim(), extra = {}; let mediaURL = "";
+    btn.disabled = true;
+    try {
+      if (type === "photo" || type === "video") { if (!file) throw new Error(t("pickFile")); mediaURL = await uploadMedia(file, p => prog(m, p)); }
+      if (type === "poll") {
+        const o = [...m.querySelectorAll(".po")].map(i => i.value.trim()).filter(Boolean);
+        if (o.length < 2) throw new Error(t("pollMin"));
+        extra.pollOptions = o; extra.pollCounts = o.map(() => 0);
+      }
+      if (!text && !mediaURL && type !== "poll") throw new Error(t("writeSomething"));
+      closeModal(); toast(t("posting")); // close right away; do not make the user wait for the server
+      await addDoc(P(), { ...author(), type, text, mediaURL, communityId, likeCount: 0, commentCount: 0, createdAt: serverTimestamp(), ...extra });
+      done?.();
+    } catch (x) { toast(errMsg(x)); btn.disabled = false; }
+  };
+}
+
+function openReelComposer(done) {
+  let file = null;
+  const m = openModal(`<h3>${t("newReel")}</h3><label class="drop" for="rf"><span>${ic("reels", "big")}</span><b>${t("chooseVideo")}</b><small>${t("maxTwoMin")}</small></label><input type="file" id="rf" accept="video/*" hidden>
+    <video id="rp" class="media" controls playsinline hidden></video><textarea id="rc" rows="2" maxlength="300" placeholder="${t("caption")}"></textarea><small id="up"></small><button class="btn" id="rs">${t("shareReel")}</button>`);
+  $("#rf", m).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { await prepare(f, "video"); file = f; const v = $("#rp", m); v.src = URL.createObjectURL(f); v.hidden = false; } catch (x) { file = null; toast(errMsg(x)); }
+  };
+  $("#rs", m).onclick = async ev => {
+    if (!file) return toast(t("pickVideo")); ev.target.disabled = true;
+    try {
+      const url = await uploadMedia(file, p => prog(m, p));
+      closeModal(); toast(t("posting"));
+      await addDoc(P(), { ...author(), type: "reel", text: $("#rc", m).value.trim(), mediaURL: url, communityId: null, likeCount: 0, commentCount: 0, createdAt: serverTimestamp(), reelAt: serverTimestamp() });
+      done?.();
+    } catch (x) { toast(errMsg(x)); ev.target.disabled = false; }
+  };
+}
+
+const USER_OK = /^[a-z0-9_.]{3,20}$/;
+const cleanName = v => v.trim().toLowerCase().replace(/^@/, "");
+const byNewest = (a, b) => (b.data().createdAt?.seconds || 0) - (a.data().createdAt?.seconds || 0);
+const tileBG = id => BG[id.charCodeAt(0) % BG.length];
+function tile(d) {
+  const p = d.data(), m = p.mediaURL || "", isV = p.type === "video" || p.type === "reel";
+  const inner = p.type === "photo" && safeUrl(m) ? `<img src="${safeUrl(imgThumb(m))}" alt="" loading="lazy">`
+    : isV && safeUrl(m) ? `<img src="${safeUrl(vidPoster(m))}" alt="" loading="lazy"><span class="pl">${ic("play")}</span>` : `<span>${esc((p.text || "").slice(0, 60))}</span>`;
+  return `<button class="tile" data-o="${d.id}" style="background:${tileBG(d.id)}">${inner}${p.type === "poll" ? `<i>${ic("poll")}</i>` : ""}${p.type === "reel" ? `<i>${ic("reels")}</i>` : ""}</button>`;
+}
+function bindTiles(box, docs) {
+  box.onclick = e => {
+    const b = e.target.closest("[data-o]"); if (!b) return;
+    const d = docs.find(x => x.id === b.dataset.o); if (!d) return;
+    const m = openModal(`<div id="pm"></div>`); showPosts($("#pm", m), [d]);
+  };
+}
+
+function openAddMenu(done) {
+  const m = openModal(`<div class="menu"><button id="m-p">${ic("post")}<span>${t("newPost")}</span></button><button id="m-r">${ic("reels")}<span>${t("newReel")}</span></button><button id="m-s">${ic("story")}<span>${t("newStory")}</span></button></div>`);
+  $("#m-p", m).onclick = () => openCompose(done);
+  $("#m-r", m).onclick = () => openReelComposer(done);
+  $("#m-s", m).onclick = () => addStory(done);
+}
+
+async function renderProfile(view, uid = state.user.uid) {
+  const s = await getDoc(doc(db, "users", uid));
+  if (!s.exists()) { view.innerHTML = `<p class="empty">${t("noResults")}</p>`; return; }
+  const u = s.data(), me = uid === state.user.uid;
+  const [fo, fi, pc, isF] = await Promise.all([
+    getCountFromServer(collection(db, "users", uid, "followers")), getCountFromServer(collection(db, "users", uid, "following")),
+    getCountFromServer(query(P(), where("uid", "==", uid))),
+    me ? false : getDoc(doc(db, "users", state.user.uid, "following", uid)).then(x => x.exists())]);
+  let following = isF, n = fo.data().count;
+  view.innerHTML = `<div class="pstat">${avatar(u, "big")}<div><b>${pc.data().count}</b><small>${t("posts")}</small></div><div><b id="fc">${n}</b><small>${t("followers")}</small></div><div><b>${fi.data().count}</b><small>${t("following")}</small></div></div>
+    <b>${esc(u.name)}</b><br><small>@${esc(u.username)}</small><p class="txt">${esc(u.bio)}</p>
+    <div class="btns">${me ? `<button class="chip" id="eb">${t("editProfile")}</button><button class="chip" id="sb">${t("shareProfile")}</button>` : `<button class="chip blue" id="fb"></button><button class="chip" id="mb">${t("message")}</button>`}</div>
+    <div class="ptabs"><button data-pt="0" class="on">${ic("post")} ${t("posts")}</button><button data-pt="1">${ic("comm")} ${t("following")}</button></div><div id="pbody"></div>`;
+  if (me) {
+    $("#sb").onclick = async () => {
+      const d = { title: "BAVAL", text: `@${u.username} on BAVAL`, url: location.origin + location.pathname };
+      if (navigator.share) return navigator.share(d).catch(() => {});
+      await navigator.clipboard.writeText(d.url).catch(() => {}); toast(t("copied"));
+    };
+    $("#eb").onclick = () => {
+      let photoURL = u.photoURL || "";
+      const m = openModal(`<h3>${t("editProfile")}</h3>
+        <label class="avpick"><span id="ep">${avatar({ name: u.name, photoURL }, "big")}</span><input type="file" id="ef" accept="image/*" hidden><small>${t("addPhoto")}</small></label>
+        <input id="en" maxlength="50" placeholder="${t("fullName")}" value="${esc(u.name)}">
+        <input id="eu" maxlength="20" placeholder="${t("username")}" value="${esc(u.username)}" autocapitalize="off" autocomplete="off"><small id="eh"></small>
+        <textarea id="ebio" maxlength="160" rows="3" placeholder="${t("bio")}">${esc(u.bio)}</textarea><button class="btn" id="es">${t("save")}</button>`);
+      $("#ef", m).onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try { photoURL = await compressImage(f); $("#ep", m).innerHTML = avatar({ name: u.name, photoURL }, "big"); } catch (x) { toast(x.message); }
+      };
+      let timer;
+      $("#eu", m).oninput = () => {
+        clearTimeout(timer); const nu = cleanName($("#eu", m).value), h = $("#eh", m);
+        if (nu === u.username) { h.textContent = ""; return; }
+        if (!USER_OK.test(nu)) { h.textContent = t("badUsername"); return; }
+        timer = setTimeout(async () => { h.textContent = (await getDoc(doc(db, "usernames", nu))).exists() ? t("taken") : t("free"); }, 350);
+      };
+      $("#es", m).onclick = async ev => {
+        const name = $("#en", m).value.trim(), bio = $("#ebio", m).value.trim(), nu = cleanName($("#eu", m).value);
+        if (!name) return; if (!USER_OK.test(nu)) return toast(t("badUsername"));
+        ev.target.disabled = true;
+        try {
+          const uref = doc(db, "users", uid);
+          if (nu === u.username) await updateDoc(uref, { name, bio, photoURL });
+          else await runTransaction(db, async tx => { // atomic: claim the new username, release the old one, update the profile
+            const nref = doc(db, "usernames", nu);
+            if ((await tx.get(nref)).exists()) throw new Error(t("taken"));
+            tx.set(nref, { uid }); tx.delete(doc(db, "usernames", u.username));
+            tx.update(uref, { name, bio, photoURL, username: nu });
+          });
+          Object.assign(state.profile, { name, bio, photoURL, username: nu }); closeModal(); nav("profile");
+        } catch (x) { toast(x.message || x.code); ev.target.disabled = false; }
+      };
+    };
+  } else {
+    const fb = $("#fb"), paint = () => { fb.textContent = following ? t("unfollow") : t("follow"); fb.classList.toggle("blue", !following); };
+    paint(); $("#mb").onclick = () => nav("chats", uid);
+    fb.onclick = async () => {
+      const b = writeBatch(db), a = doc(db, "users", state.user.uid, "following", uid), c = doc(db, "users", uid, "followers", state.user.uid);
+      if (following) { b.delete(a); b.delete(c); } else { b.set(a, { at: serverTimestamp() }); b.set(c, { at: serverTimestamp() }); }
+      await b.commit(); following = !following; n += following ? 1 : -1; $("#fc").textContent = n; paint(); if (following) notify(uid, "follow");
+    };
+  }
+  const body = $("#pbody");
+  const showTab = async k => {
+    view.querySelectorAll("[data-pt]").forEach(b => b.classList.toggle("on", +b.dataset.pt === k));
+    body.onclick = null; body.innerHTML = "";
+    try {
+      if (k === 0) {
+        // No orderBy here on purpose: avoids needing a composite index; sorted on the client.
+        const ds = (await getDocs(query(P(), where("uid", "==", uid), limit(60)))).docs.sort(byNewest);
+        body.innerHTML = ds.length ? `<div class="grid3">${ds.map(tile).join("")}</div>` : `<p class="empty">${t("noPosts")}</p>`;
+        bindTiles(body, ds);
+      } else {
+        const ids = (await getDocs(collection(db, "users", uid, "following"))).docs.map(d => d.id).slice(0, 40);
+        const us = await Promise.all(ids.map(i => getDoc(doc(db, "users", i))));
+        body.innerHTML = us.filter(x => x.exists()).map(x => { const y = x.data(); return `<div class="item" data-user="${x.id}">${avatar(y)}<div class="grow"><b>${esc(y.name)}</b><small>@${esc(y.username)}</small></div></div>`; }).join("") || `<p class="empty">${t("noFollowList")}</p>`;
+        body.onclick = e => { const i = e.target.closest("[data-user]"); if (i) nav("profile", i.dataset.user); };
+      }
+    } catch (x) { body.innerHTML = `<p class="empty">${esc(x.code || x.message)}</p>`; }
+  };
+  view.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => showTab(+b.dataset.pt));
+  showTab(0);
+}
+
+// Search tab: search box + Pulse (most liked) + Discover (photo/video posts).
+let sub = "pulse";
+async function loadExplore() {
+  const box = $("#exp"); if (!box) return;
+  try {
+    if (sub === "pulse") {
+      const sn = await getDocs(query(P(), orderBy("likeCount", "desc"), limit(20)));
+      box.innerHTML = `<small>${t("pulseDesc")}</small><div id="pl" style="margin-top:10px"></div>`; showPosts($("#pl"), sn.docs, t("noPosts"));
+    } else {
+      const ds = (await getDocs(query(P(), where("type", "in", ["photo", "video"]), limit(60)))).docs.sort(byNewest);
+      box.innerHTML = `<small>${t("discoverDesc")}</small>` + (ds.length ? `<div class="grid3">${ds.map(tile).join("")}</div>` : `<p class="empty">${t("noPosts")}</p>`);
+      bindTiles(box, ds);
+    }
+  } catch (x) { box.innerHTML = `<p class="empty">${esc(x.code || x.message)}</p>`; }
+}
+
+function renderSearch(view) {
+  view.innerHTML = `<input id="q" placeholder="${t("searchPh")}" autocomplete="off"><div class="pills"><button class="pill ${sub === "pulse" ? "on" : ""}" data-sub="pulse">${ic("bolt")} ${t("pulse")}</button><button class="pill ${sub === "disc" ? "on" : ""}" data-sub="disc">${ic("compass")} ${t("discover")}</button></div><div id="res"></div><div id="exp"></div>`;
+  view.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; renderSearch(view); });
+  loadExplore();
+  let timer;
+  $("#q").oninput = e => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = e.target.value.trim().toLowerCase().replace(/^@/, "");
+      $("#exp").hidden = !!q; if (!q) { $("#res").innerHTML = ""; return; }
+      const rng = c => [orderBy(c), startAt(q), endAt(q + "\uf8ff"), limit(15)];
+      const [us, cs] = await Promise.all([getDocs(query(collection(db, "users"), ...rng("username"))), getDocs(query(collection(db, "communities"), ...rng("nameLower")))]);
+      $("#res").innerHTML = us.docs.map(d => { const u = d.data(); return `<div class="item" data-user="${d.id}">${avatar(u)}<div class="grow"><b>${esc(u.name)}</b><small>@${esc(u.username)}</small></div></div>`; }).join("")
+        + cs.docs.map(d => `<div class="item" data-comm="${d.id}"><span class="av ph">◎</span><div class="grow"><b>${esc(d.data().name)}</b><small>${esc(d.data().desc)}</small></div></div>`).join("")
+        || `<p class="empty">${t("noResults")}</p>`;
+    }, 300);
+  };
+  $("#res").onclick = e => { const u = e.target.closest("[data-user]"), c = e.target.closest("[data-comm]"); if (u) nav("profile", u.dataset.user); if (c) nav("communities", c.dataset.comm); };
+}
+
+const BG = ["linear-gradient(135deg,#7c3aed,#2f7bff)", "linear-gradient(135deg,#c026d3,#7c3aed)", "linear-gradient(135deg,#0ea5e9,#2f7bff)", "linear-gradient(135deg,#1a1331,#7c3aed)", "linear-gradient(135deg,#6d28d9,#0b1330)"];
+
+// Stories: text stories stored in Firestore, shown for 24 hours (older ones are simply not queried).
+const seenIds = () => { try { return new Set(JSON.parse(localStorage.getItem("seenSt") || "[]")); } catch (e) { return new Set(); } };
+const markSeen = id => { try { const a = [...seenIds(), id].slice(-300); localStorage.setItem("seenSt", JSON.stringify(a)); } catch (e) { /* storage may be blocked */ } };
+
+async function loadStories(box, refresh) {
+  let docs = [];
+  try {
+    docs = (await getDocs(query(collection(db, "stories"), where("createdAt", ">", Timestamp.fromMillis(Date.now() - 864e5)), orderBy("createdAt", "desc"), limit(80)))).docs;
+  } catch (e) { /* e.g. rules not updated yet: show only the add button */ }
+  const by = new Map();
+  docs.forEach(d => { const x = { id: d.id, ...d.data() }; if (!by.has(x.uid)) by.set(x.uid, []); by.get(x.uid).unshift(x); });
+  const seen = seenIds();
+  box.innerHTML = `<button class="story" data-add><span class="ring add">${avatar(state.profile)}<b>${ic("plus")}</b></span><small>${t("yourStory")}</small></button>`
+    + [...by.entries()].map(([u, l]) => `<button class="story" data-u="${esc(u)}"><span class="ring ${l.every(x => seen.has(x.id)) ? "seen" : ""}">${avatar({ name: l[0].authorName, photoURL: l[0].authorPhoto })}</span><small>@${esc(l[0].authorUsername)}</small></button>`).join("");
+  box.onclick = e => {
+    const b = e.target.closest(".story"); if (!b) return;
+    if (b.hasAttribute("data-add")) return addStory(refresh);
+    const list = by.get(b.dataset.u); viewStory(list, Math.max(0, list.findIndex(x => !seen.has(x.id))));
+  };
+}
+
+// Full-screen viewer: all stories of one person play one after another, with progress bars, tap right/left to skip.
+function viewStory(list, start = 0) {
+  const ov = $("#sview"); let i = start, raf;
+  const stop = () => { cancelAnimationFrame(raf); ov.querySelector("video")?.pause(); };
+  const close = () => { stop(); ov.hidden = true; ov.innerHTML = ""; document.body.style.overflow = ""; };
+  const show = () => {
+    stop(); const s = list[i], kind = s.kind || "text", url = safeUrl(s.mediaURL); markSeen(s.id);
+    ov.innerHTML = `<div class="svbars">${list.map((_, k) => `<span><b style="width:${k < i ? 100 : 0}%"></b></span>`).join("")}</div>
+      <div class="svhead">${avatar({ name: s.authorName, photoURL: s.authorPhoto })}<div><b>@${esc(s.authorUsername)}</b><small>${ago(s.createdAt)}</small></div><button class="svx" aria-label="Close">${ic("x")}</button></div>
+      <div class="svbody" style="${kind === "text" ? `background:${BG[(s.bg || 0) % BG.length]}` : ""}">${kind === "photo" && url ? `<img src="${safeUrl(imgFull(s.mediaURL))}" alt="">` : kind === "video" && url ? `<video src="${url}" poster="${safeUrl(vidPosterFull(s.mediaURL))}" playsinline></video>` : `<p>${esc(s.text)}</p>`}</div>
+      ${kind !== "text" && s.text ? `<div class="svcap">${esc(s.text)}</div>` : ""}<div class="svtap l"></div><div class="svtap r"></div>`;
+    ov.hidden = false; document.body.style.overflow = "hidden";
+    const bar = ov.querySelectorAll(".svbars b")[i], v = ov.querySelector("video");
+    const next = () => { if (i + 1 < list.length) { i++; show(); } else close(); };
+    const prev = () => { if (i > 0) i--; show(); };
+    ov.querySelector(".svx").onclick = close; ov.querySelector(".svtap.l").onclick = prev; ov.querySelector(".svtap.r").onclick = next;
+    if (v) {
+      v.onended = next; v.onerror = next;
+      v.ontimeupdate = () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; };
+      v.play().catch(() => {});
+    } else {
+      const t0 = performance.now(), tick = now => { const f = Math.min(1, (now - t0) / 5000); bar.style.width = f * 100 + "%"; if (f >= 1) next(); else raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  show();
+}
+
+// Story composer: text story (coloured background) or a photo / video (up to 2 minutes) with an optional caption.
+function addStory(done) {
+  let bg = 0, mode = "text", file = null;
+  const m = openModal(`<h3>${t("newStory")}</h3>
+    <div class="seg" id="sm">${["text", "photo", "video"].map(k => `<button type="button" data-k="${k}" class="${k === "text" ? "on" : ""}">${t(k)}</button>`).join("")}</div>
+    <div id="s-text"><div class="sv" id="sp" style="background:${BG[0]}"><textarea id="stx" maxlength="200" placeholder="${t("storyPh")}"></textarea></div>
+      <div class="seg" id="sg">${BG.map((c, i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" style="background:${c}">&nbsp;</button>`).join("")}</div></div>
+    <div id="s-media" hidden><label class="drop" for="sf"><span id="si"></span><b id="sl"></b><small>${t("maxTwoMin")}</small></label><input type="file" id="sf" hidden><div id="spv"></div><input id="scap" maxlength="200" placeholder="${t("caption")}"></div>
+    <small id="up"></small><button class="btn" id="ss">${t("shareStory")}</button>`);
+  $("#sm", m).onclick = e => {
+    const k = e.target.dataset.k; if (!k) return; mode = k; file = null; $("#spv", m).innerHTML = "";
+    m.querySelectorAll("#sm button").forEach(b => b.classList.toggle("on", b === e.target));
+    $("#s-text", m).hidden = k !== "text"; $("#s-media", m).hidden = k === "text";
+    if (k !== "text") { const f = $("#sf", m); f.value = ""; f.accept = k === "photo" ? "image/*" : "video/*"; $("#si", m).innerHTML = ic(k === "photo" ? "image" : "reels", "big"); $("#sl", m).textContent = t(k === "photo" ? "chooseImage" : "chooseVideo"); }
+  };
+  $("#sg", m).onclick = e => {
+    const i = e.target.dataset.i; if (i == null) return; bg = +i;
+    $("#sp", m).style.background = BG[bg]; m.querySelectorAll("#sg button").forEach(b => b.classList.toggle("on", b === e.target));
+  };
+  $("#sf", m).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      file = await prepare(f, mode === "photo" ? "image" : "video"); const u = URL.createObjectURL(file);
+      $("#spv", m).innerHTML = mode === "photo" ? `<img class="media" src="${u}" alt="">` : `<video class="media" src="${u}" controls playsinline></video>`;
+    } catch (x) { file = null; toast(errMsg(x)); }
+  };
+  $("#ss", m).onclick = async ev => {
+    const text = (mode === "text" ? $("#stx", m) : $("#scap", m)).value.trim(); let mediaURL = "";
+    if (mode === "text" && !text) return;
+    if (mode !== "text" && !file) return toast(t("pickFile"));
+    ev.target.disabled = true;
+    try {
+      if (mode !== "text") mediaURL = await uploadMedia(file, p => prog(m, p));
+      closeModal();
+      await addDoc(collection(db, "stories"), { ...author(), kind: mode, text, bg, mediaURL, createdAt: serverTimestamp() });
+      done?.();
+    } catch (x) { toast(errMsg(x)); ev.target.disabled = false; }
+  };
+}
+
+// Reels tab: full-height vertical videos, snap scrolling, autoplay for the one in view (muted until the user taps the speaker).
+let reelMuted = true;
+function reelCard(d) {
+  const p = d.data(), m = p.mediaURL || "", own = p.uid === state.user.uid || state.isAdmin;
+  return `<section class="reel" data-id="${d.id}" data-uid="${esc(p.uid)}"><video src="${safeUrl(m)}" poster="${safeUrl(vidPosterFull(m))}" loop muted playsinline preload="metadata"></video><div class="rgrad"></div>
+    <div class="rside"><button data-act="like">${ic("heart")}<span class="lc">${p.likeCount || 0}</span></button><button data-act="cmt">${ic("comment")}<span class="cc">${p.commentCount || 0}</span></button><button data-act="share">${ic("share")}</button><button data-act="mute">${ic(reelMuted ? "mute" : "vol")}</button>${own ? `<button data-act="del">${ic("trash")}</button>` : ""}</div>
+    <div class="rinfo"><div class="who" data-user="${esc(p.uid)}">${avatar({ name: p.authorName, photoURL: p.authorPhoto })}<span>@${esc(p.authorUsername)}</span></div>${p.text ? `<p class="rcap">${esc(p.text)}</p>` : ""}</div></section>`;
+}
+async function renderReels(view) {
+  view.innerHTML = `<div class="reels" id="rl"></div>`; const box = $("#rl");
+  let docs = [];
+  try { docs = (await getDocs(query(P(), orderBy("reelAt", "desc"), limit(15)))).docs; }
+  catch (x) { box.innerHTML = `<div class="reel"><p class="empty" style="color:#fff;margin:auto">${esc(x.code || x.message)}</p></div>`; return; }
+  if (!docs.length) { box.innerHTML = `<div class="reel"><p class="empty" style="color:#fff;margin:auto">${t("noReels")}</p></div>`; return; }
+  box.innerHTML = docs.map(reelCard).join("");
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.muted = reelMuted; v.play().catch(() => {}); } else v.pause(); }), { root: box, threshold: 0.65 });
+  box.querySelectorAll("video").forEach(v => io.observe(v)); state.unsubs.push(() => io.disconnect());
+  box.querySelectorAll(".reel").forEach(async r => { if ((await getDoc(doc(db, "posts", r.dataset.id, "likes", state.user.uid))).exists()) r.classList.add("liked"); });
+  box.onclick = async e => {
+    const who = e.target.closest("[data-user]"); if (who) return nav("profile", who.dataset.user);
+    const r = e.target.closest(".reel"); if (!r) return;
+    const b = e.target.closest("[data-act]");
+    if (!b) { const v = r.querySelector("video"); if (v) { v.paused ? v.play().catch(() => {}) : v.pause(); } return; }
+    const id = r.dataset.id, act = b.dataset.act;
+    try {
+      if (act === "like") return await toggleLike(r, id);
+      if (act === "cmt") return openComments(r, id);
+      if (act === "share") return sharePost(r.querySelector(".rcap")?.textContent || "BAVAL");
+      if (act === "mute") { reelMuted = !reelMuted; box.querySelectorAll("video").forEach(v => { v.muted = reelMuted; }); box.querySelectorAll('[data-act="mute"]').forEach(x => { x.innerHTML = ic(reelMuted ? "mute" : "vol"); }); return; }
+      if (act === "del") { await deleteDoc(doc(db, "posts", id)); r.remove(); }
+    } catch (x) { toast(errMsg(x)); }
+  };
+}
+
+// ---- chat.js ----
+
+const chatId = (a, b) => [a, b].sort().join("_");
+
+function renderChats(view, other) {
+  if (other) return openChat(view, other);
+  view.innerHTML = `<h2>${t("messages")}</h2><div id="cl"></div>`;
+  const un = onSnapshot(query(collection(db, "chats"), where("members", "array-contains", state.user.uid)), s => {
+    const rows = s.docs.map(d => d.data()).filter(c => c.last).sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+    $("#cl").innerHTML = rows.map(c => {
+      const o = c.members.find(m => m !== state.user.uid), i = c.memberInfo?.[o] || {};
+      return `<div class="item" data-o="${esc(o)}">${avatar(i)}<div class="grow"><b>${esc(i.name || "…")}</b><small>${esc(c.last)}</small></div></div>`;
+    }).join("") || `<p class="empty">${t("noChats")}</p>`;
+  });
+  state.unsubs.push(un);
+  $("#cl").onclick = e => { const i = e.target.closest("[data-o]"); if (i) nav("chats", i.dataset.o); };
+}
+
+async function openChat(view, other) {
+  const me = state.user.uid, id = chatId(me, other), cref = doc(db, "chats", id);
+  const o = (await getDoc(doc(db, "users", other))).data(); if (!o) return nav("chats");
+  // Creates the chat on first open, only touches member info afterwards (rules keep `members` immutable).
+  await setDoc(cref, { members: [me, other], memberInfo: { [me]: { name: state.profile.name, photoURL: state.profile.photoURL || "" }, [other]: { name: o.name, photoURL: o.photoURL || "" } }, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+  view.innerHTML = `<div class="chat"><div class="row" style="justify-content:flex-start"><button class="chip" id="bk">←</button>${avatar(o)}<b>${esc(o.name)}</b></div>
+    <div class="msgs" id="ms"></div><form class="send" id="sf"><input id="mi" maxlength="1000" placeholder="${t("typeMsg")}" autocomplete="off"><button class="btn">${t("send")}</button></form></div>`;
+  $("#bk").onclick = () => nav("chats");
+  state.unsubs.push(onSnapshot(query(collection(db, "chats", id, "messages"), orderBy("createdAt", "asc"), limitToLast(100)), s => {
+    const box = $("#ms"); if (!box) return;
+    box.innerHTML = s.docs.map(d => { const m = d.data(), dt = m.createdAt?.toDate?.(); return `<div class="bub ${m.from === me ? "me" : "them"}">${esc(m.text)}<small>${dt ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}</small></div>`; }).join("");
+    box.scrollTop = box.scrollHeight;
+  }));
+  $("#sf").onsubmit = async e => {
+    e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; $("#mi").value = "";
+    const b = writeBatch(db);
+    b.set(doc(collection(db, "chats", id, "messages")), { from: me, text: v, createdAt: serverTimestamp() });
+    b.update(cref, { last: v.slice(0, 80), updatedAt: serverTimestamp() });
+    await b.commit().catch(x => toast(x.code));
+  };
+}
+
+// ---- community.js ----
+
+async function renderCommunities(view, id) {
+  if (id) return renderCommunity(view, id);
+  view.innerHTML = `<h2>${t("communities")}</h2>
+    <form id="cf"><input id="cn" maxlength="50" placeholder="${t("commName")}" required><input id="cd" maxlength="120" placeholder="${t("commDesc")}"><button class="btn">${t("createCommunity")}</button></form><div id="cl"></div>`;
+  $("#cf").onsubmit = async e => {
+    e.preventDefault(); const name = $("#cn").value.trim(); if (!name) return;
+    try {
+      const r = await addDoc(collection(db, "communities"), { name, nameLower: name.toLowerCase(), desc: $("#cd").value.trim(), ownerUid: state.user.uid, createdAt: serverTimestamp() });
+      await setDoc(doc(db, "communities", r.id, "members", state.user.uid), { at: serverTimestamp() });
+      nav("communities", r.id);
+    } catch (x) { toast(x.code); }
+  };
+  const s = await getDocs(query(collection(db, "communities"), orderBy("createdAt", "desc"), limit(30)));
+  $("#cl").innerHTML = s.docs.map(d => `<div class="item" data-c="${d.id}"><span class="av ph">◎</span><div class="grow"><b>${esc(d.data().name)}</b><small>${esc(d.data().desc)}</small></div></div>`).join("") || `<p class="empty">${t("noComm")}</p>`;
+  $("#cl").onclick = e => { const i = e.target.closest("[data-c]"); if (i) nav("communities", i.dataset.c); };
+}
+
+async function renderCommunity(view, id) {
+  const cs = await getDoc(doc(db, "communities", id)); if (!cs.exists()) return nav("communities");
+  const c = cs.data(), mref = doc(db, "communities", id, "members", state.user.uid);
+  let joined = (await getDoc(mref)).exists(), n = (await getCountFromServer(collection(db, "communities", id, "members"))).data().count;
+  view.innerHTML = `<div class="row"><button class="chip" id="bk">←</button><button class="chip blue" id="jb"></button></div>
+    <div class="prof"><span class="av ph big">◎</span><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><small id="mc"></small><button class="composer" id="cmp">${t("whatsOnMind")}</button></div><div id="posts"></div>`;
+  const paint = () => { $("#jb").textContent = joined ? t("leave") : t("join"); $("#mc").textContent = `${n} ${t("members")}`; };
+  paint();
+  $("#bk").onclick = () => nav("communities");
+  $("#jb").onclick = async () => { try { if (joined) { await deleteDoc(mref); n--; } else { await setDoc(mref, { at: serverTimestamp() }); n++; } joined = !joined; paint(); } catch (x) { toast(x.code); } };
+  const load = async () => showPosts($("#posts"), (await getDocs(query(collection(db, "posts"), where("communityId", "==", id), orderBy("createdAt", "desc"), limit(30)))).docs);
+  $("#cmp").onclick = () => joined ? openCompose(load, id) : toast(t("mustJoin"));
+  load();
+}
+
+async function renderNotifications(view) {
+  const col = collection(db, "users", state.user.uid, "notifications");
+  const s = await getDocs(query(col, orderBy("createdAt", "desc"), limit(40)));
+  const txt = { like: "nLike", comment: "nComment", follow: "nFollow" };
+  view.innerHTML = `<h2>${t("notifications")}</h2>` + (s.docs.map(d => { const n = d.data(); return `<div class="item ${n.read ? "" : "unread"}" data-u="${esc(n.fromUid)}"><div class="grow"><b>${esc(n.fromName)}</b> ${t(txt[n.type] || "nLike")}<small>${ago(n.createdAt)}</small></div></div>`; }).join("") || `<p class="empty">${t("noNotif")}</p>`);
+  view.onclick = e => { const i = e.target.closest("[data-u]"); if (i) nav("profile", i.dataset.u); };
+  const unread = s.docs.filter(d => !d.data().read);
+  if (unread.length) { const b = writeBatch(db); unread.forEach(d => b.update(d.ref, { read: true })); b.commit().then(() => { state.unread = false; document.querySelectorAll(".dot").forEach(d => d.hidden = true); }).catch(() => {}); }
+}
+
+// ---- admin.js ----
+
+let adminTab = "users";
+
+// UI is only a convenience: every action below is enforced server-side by firestore.rules (admins/{uid} must exist).
+async function renderAdmin(view) {
+  if (!state.isAdmin) { view.innerHTML = `<p class="empty">${t("denied")}</p>`; return; }
+  const [u, p] = await Promise.all([getCountFromServer(collection(db, "users")), getCountFromServer(collection(db, "posts"))]);
+  view.innerHTML = `<h2>${t("admin")}</h2><p class="mut">${t("users")}: ${u.data().count} · ${t("posts")}: ${p.data().count}</p>
+    <div class="tabs">${["users", "posts", "reports"].map(k => `<button data-k="${k}" class="${k === adminTab ? "on" : ""}">${t(k)}</button>`).join("")}</div><div id="ab"></div>`;
+  view.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { adminTab = b.dataset.k; renderAdmin(view); });
+  const box = $("#ab");
+  const list = async (c, f) => query(collection(db, c), orderBy("createdAt", "desc"), limit(50));
+  if (adminTab === "users") {
+    const s = await getDocs(await list("users"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td><b>${esc(x.name)}</b><br><small>@${esc(x.username)}</small></td><td><button class="chip" data-ban="${d.id}" data-b="${x.banned ? 1 : 0}">${x.banned ? t("unban") : t("ban")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => { const b = e.target.closest("[data-ban]"); if (!b) return; await updateDoc(doc(db, "users", b.dataset.ban), { banned: b.dataset.b !== "1" }).catch(x => toast(x.code)); renderAdmin(view); };
+  } else if (adminTab === "posts") {
+    const s = await getDocs(await list("posts"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td><small>@${esc(x.authorUsername)} · ${ago(x.createdAt)}</small><br>${esc((x.text || x.type).slice(0, 120))}</td><td><button class="chip" data-del="${d.id}">${t("del")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => { const b = e.target.closest("[data-del]"); if (!b) return; await deleteDoc(doc(db, "posts", b.dataset.del)).catch(x => toast(x.code)); renderAdmin(view); };
+  } else {
+    const s = await getDocs(await list("reports"));
+    box.innerHTML = `<table>${s.docs.map(d => { const x = d.data(); return `<tr><td>${esc(x.reason)}<br><small>post ${esc(x.postId)} · ${ago(x.createdAt)}</small></td><td><button class="chip" data-rp="${d.id}" data-post="${x.postId}">${t("del")}</button> <button class="chip" data-rp="${d.id}">${t("dismiss")}</button></td></tr>`; }).join("")}</table>`;
+    box.onclick = async e => {
+      const b = e.target.closest("[data-rp]"); if (!b) return;
+      try { if (b.dataset.post) await deleteDoc(doc(db, "posts", b.dataset.post)); await deleteDoc(doc(db, "reports", b.dataset.rp)); } catch (x) { toast(x.code); }
+      renderAdmin(view);
+    };
+  }
+}
+
+// ---- main.js ----
+
+const routes = { feed: renderFeed, reels: renderReels, search: renderSearch, chats: renderChats, communities: renderCommunities, notifications: renderNotifications, profile: renderProfile, admin: renderAdmin };
+let route = "feed", routeArg, unsubDot;
+
+// Top bar: own profile = "+" (add) and gear (settings); everywhere else = logo with Alerts and Messages.
+function renderTop(r, arg) {
+  const own = r === "profile" && (!arg || arg === state.user.uid), top = $("#top");
+  top.className = "top" + (own ? "" : " plain");
+  top.innerHTML = own
+    ? `<button class="ic round" id="plus" aria-label="Add">${ic("plus")}</button><b>@${esc(state.profile.username)}</b><button class="ic" id="gear" aria-label="Settings">${ic("sliders")}</button>`
+    : `<h1 class="logo sm">BAVAL</h1><div><button class="ic" data-route="notifications" aria-label="Alerts">${ic("heart")}<em class="dot" ${state.unread ? "" : "hidden"}></em></button><button class="ic" data-route="chats" aria-label="Messages">${ic("send")}</button></div>`;
+}
+
+function go(r, arg) {
+  route = r; routeArg = arg; state.unsubs.forEach(f => f()); state.unsubs = [];
+  renderTop(r, arg);
+  document.querySelectorAll("[data-route]").forEach(b => b.classList.toggle("on", b.dataset.route === r));
+  $("#view").classList.toggle("fullbleed", r === "reels"); routes[r]($("#view"), arg); scrollTo(0, 0);
+}
+state.go = go;
+
+function setDot(v) { state.unread = v; document.querySelectorAll(".dot").forEach(d => d.hidden = !v); }
+
+function openSettings() {
+  const hi = getLang() === "hi";
+  const m = openModal(`<h3>${t("settings")}</h3><div class="menu"><button id="s-lang">${ic("globe")}<span>${t("language")}: ${hi ? "हिन्दी" : "English"}</span><span class="chip">${hi ? "EN" : "हिं"}</span></button><button id="s-out" class="danger">${ic("logout")}<span>${t("logout")}</span></button></div>`);
+  $("#s-lang", m).onclick = () => { toggleLang(); closeModal(); go(route, routeArg); };
+  $("#s-out", m).onclick = () => { closeModal(); unsubDot?.(); state.unread = false; logout(); };
+}
+
+applyLang();
+document.querySelectorAll("[data-ic]").forEach(e => { e.innerHTML = ic(e.dataset.ic); });
+$("#lang0").onclick = () => toggleLang();
+$("#mx").onclick = closeModal;
+$("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-route]"); if (r) return go(r.dataset.route);
+  if (e.target.closest("#plus")) return openAddMenu(() => go("profile"));
+  if (e.target.closest("#gear")) return openSettings();
+});
+
+if (!configured) show("setup");
+else initAuth(() => {
+  $("#nav-admin").hidden = !state.isAdmin;
+  unsubDot?.();
+  unsubDot = onSnapshot(query(collection(db, "users", state.user.uid, "notifications"), where("read", "==", false)), s => setDot(!s.empty));
+  go("feed");
+});
+
+</script>
+</body>
+</html>
